@@ -51,3 +51,28 @@ INDEX_COLUMNS = [
 
 DEFAULT_CLIPS = RL_ROOT / "Dataset" / "clips"
 DEFAULT_METADATA = RL_ROOT / "Dataset" / "metadata"
+
+# ---------------------------------------------------------------------------
+# Dataset builder (build_dataset / features / annotate ontology)
+# ---------------------------------------------------------------------------
+
+DATASET_LOG = logging.getLogger("visualmellow.dataset")
+PIPELINE_VERSION = "2.0.0"
+SCHEMA_VERSION = "2.0.0"
+LOGGER_FORMAT = "%(asctime)s %(levelname)s %(message)s"
+
+VIDEO_TYPES = {
+    "ACTION", "DIALOGUE", "ESTABLISHING", "CHASE", "FIGHT",
+    "REVEAL", "EMOTIONAL", "HORROR_TENSION", "TRAVEL", "OTHER",
+}
+AUDIO_TYPES = {"SFX", "AMBIENCE", "MUSIC", "MOVIE_BGM", "NARRATOR", "DIALOGUE"}
+EVENT_TYPES = {"INSTANT", "EVENT", "CONTINUOUS", "SEGMENT", "GLOBAL"}
+ALIGNMENT_RELATIONS = {
+    "SYNCHRONOUS", "ANTICIPATORY", "REACTIVE", "CONTEXTUAL", "TRANSITIONAL",
+}
+VALID_SOURCES = {"gemini", "gemini+dsp", "asr", "foley_agent", "audio_only_agent"}
+
+VIDEO_MODEL_DEFAULT = "MCG-NJU/videomae-base"
+GEMINI_MODEL_DEFAULT = "gemini-3-flash-preview"
+TOKEN_WINDOW_S = 4.0
+TOKEN_FRAMES = 16

@@ -194,3 +194,82 @@ Return JSON ONLY:
   ]
 }}
 """
+
+# ---------------------------------------------------------------------------
+# Legacy v1 dataset prompts (cache validation / older artifact paths)
+# New annotations use EXPLANATION_PROMPT / PROPOSER_PROMPT via annotate.orchestrator.
+# ---------------------------------------------------------------------------
+
+DATASET_EXPLANATION_SUFFIX = r"""
+
+Dataset addition: classify the clip with exactly one video_type from
+ACTION, DIALOGUE, ESTABLISHING, CHASE, FIGHT, REVEAL, EMOTIONAL,
+HORROR_TENSION, TRAVEL, OTHER. Include video_type in the same JSON object.
+This is a Gemini-generated pseudo-label, not a human-verified class.
+"""
+
+CUE_ANNOTATION_PROMPT = r"""You are a cinematic sound designer annotating one short source video clip for VisualMellow temporal-alignment research.
+
+The attached video is the ORIGINAL audiovisual clip, including its audio stream. Use both what is visible and what is audible as context. The target is a cinematic soundscape aligned to visible/narrative events, NOT a transcription of every sound in the source soundtrack. Existing audio can help disambiguate events, but do not blindly copy it or let it replace visual grounding. Do not claim a sound is audible unless supported by the source audio; distinguish observed audio from a proposed generated cinematic cue in the fields below.
+
+Clip duration: {clip_duration_ms} milliseconds. All times must be clip-relative.
+Video/scene classification and explanation:
+{explanation_json}
+
+For each useful cue return every field:
+- cue_id: short unique ID within this clip, e.g. cue_001
+- audio_type: SFX, AMBIENCE, MUSIC, MOVIE_BGM, or NARRATOR. Prefer no narrator for visual-only content unless voice-over is clearly useful.
+- audio_class: production-compatible semantic class/description; for MOVIE_BGM use a catalog clip ID only if one is actually supplied, otherwise use a semantic music description.
+- audio_prompt: this repository has no separate generation prompt field, so for SFX, AMBIENCE, MUSIC, and NARRATOR it MUST equal audio_class. For MOVIE_BGM preserve its clip ID in audio_class and use that same ID as audio_prompt unless a catalog candidate is actually supplied.
+- cue_trigger: concrete visible/narrative event or condition that motivates this cue.
+- alignment_relation: SYNCHRONOUS, ANTICIPATORY, REACTIVE, CONTEXTUAL, or TRANSITIONAL.
+- event_type: INSTANT, EVENT, CONTINUOUS, SEGMENT, or GLOBAL.
+- start_time_ms, duration_ms, end_time_ms: integer clip-relative timing, with end_time_ms = start_time_ms + duration_ms and end_time_ms <= clip duration.
+- visual_evidence: concise visible evidence. Do not invent off-screen action.
+- source_audio_context: what the original audio contributes, or "not clearly audible". Keep separate from the generated cue description.
+
+Try to generate as many cues as you can indentify in the clip.
+
+Ontology guidance: INSTANT is a near-point event; EVENT is a short non-zero event; CONTINUOUS is a sustained source; SEGMENT is tied to a narrative segment; GLOBAL spans essentially the full clip. SYNCHRONOUS hits the event; ANTICIPATORY begins before it; REACTIVE follows it; CONTEXTUAL establishes/maintains the scene; TRANSITIONAL accompanies a narrative transition. Keep cues sparse and avoid duplicates. Return [] when no cue is justified.
+
+Return JSON only, in this shape:
+{{"cues":[{{"cue_id":"cue_001","audio_type":"SFX","audio_class":"...","audio_prompt":"...","cue_trigger":"...","alignment_relation":"SYNCHRONOUS","event_type":"EVENT","start_time_ms":1000,"duration_ms":800,"end_time_ms":1800,"visual_evidence":"...","source_audio_context":"..."}}]}}
+"""
+
+
+def model_explanation_prompt() -> tuple[str, str, str]:
+    """Build the legacy explanation prompt + dataset video_type taxonomy.
+
+    Kept for cache-validation of legacy v1 artifacts. New annotations use
+    ``EXPLANATION_PROMPT`` via the annotate orchestrator.
+    """
+    from Utils.prompts import gemini_explain_visual_story_prompt
+
+    raw_prompt = gemini_explain_visual_story_prompt.template
+    prompt = gemini_explain_visual_story_prompt.format(
+        director_prompt="(none provided)",
+        video_duration_ms="{duration}",
+    )
+    prompt += DATASET_EXPLANATION_SUFFIX
+    return prompt, "gemini_explain_visual_story_prompt+dataset_video_type_v1", raw_prompt
+
+
+def build_legacy_cue_prompt(duration_ms: int, explanation: dict) -> str:
+    """Combine the production cue prompt with the legacy dataset annotation contract."""
+    import json
+
+    from Utils.prompts import gemini_decide_audio_cues_prompt_without_narrator_video
+
+    production_prompt = gemini_decide_audio_cues_prompt_without_narrator_video.format(
+        visual_story=json.dumps(explanation, ensure_ascii=False),
+        bgm_candidates="[]",
+        video_duration_ms=duration_ms,
+    )
+    return (
+        production_prompt
+        + "\n\nDATASET ANNOTATION CONTRACT (extends the production cue instructions; this JSON schema takes precedence):\n"
+        + CUE_ANNOTATION_PROMPT.format(
+            clip_duration_ms=duration_ms,
+            explanation_json=json.dumps(explanation, ensure_ascii=False),
+        )
+    )

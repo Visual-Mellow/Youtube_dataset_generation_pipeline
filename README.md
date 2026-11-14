@@ -89,23 +89,16 @@ Youtube_dataset_generation_pipeline/
 └── dataset_generating_pipepline/   # pipeline package
     ├── run_youtube_links.py        # batch loop over CSV
     ├── orchestrator.py             # download → publish clips → extract
-    ├── build_dataset.py            # per-clip VideoMAE + perception + annotate
-    ├── core/                       # shared config & schemas
-    │   ├── constants.py            # Dataset paths, CSV columns
-    │   ├── schemas.py              # PipelineConfig dataclasses
-    │   ├── config.py               # load_pipeline_config()
-    │   └── pipeline_config.json
-    ├── video_helpers/              # acquire + cut media
-    │   ├── download_and_clip.py
-    │   ├── segment_clips.py
-    │   ├── split_scenes.py         # standalone flat-MP4 helper
-    │   └── video_extraction.py     # wraps build_dataset + queries export
-    ├── perception/                 # Layer-0 DSP anchors
-    │   ├── anchors.py
-    │   ├── onsets_v2.py, video_cues.py, timebase.py, …
-    │   └── sed/
-    ├── annotate/                   # Gemini explain / propose / verify / judge
-    ├── utils/                      # CSV I/O, UI logs, logger
+    ├── build_dataset.py            # thin CLI: discover → process_clip loop
+    ├── build/                      # dataset assembly stages
+    │   ├── process_clip.py         # validate → VideoMAE → perception → annotate → record
+    │   ├── discover.py, ledger.py, records.py, splits.py, cache.py, jsonl.py
+    ├── features/                   # VideoMAE tokens + artifact path layout
+    ├── core/                       # constants, schemas, pipeline_config.json
+    ├── video_helpers/              # download, segment, media probe, extract wrapper
+    ├── perception/                 # Layer-0 DSP anchors (+ sed/)
+    ├── annotate/                   # prompts, cues, Gemini orchestrator
+    ├── utils/                      # io, env, locking, CSV loaders, UI logs
     ├── tools/                      # diagnose_anchors, view_ui_log, …
     ├── eval/                       # gold labels + metrics
     ├── tests/

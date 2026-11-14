@@ -74,7 +74,9 @@ Config: [`core/pipeline_config.json`](core/pipeline_config.json) + [`core/config
 | `annotate/` | Gemini explain / propose / verify / judge |
 | `utils/` | CSV loaders, UI logs, logger |
 | `orchestrator.py` | Batch download → extract wiring used by `run_youtube_links.py` |
-| `build_dataset.py` | Per-clip feature + annotation entry point |
+| `build_dataset.py` | Thin CLI entry (`main` → discover → process_clip) |
+| `build/` | Discover, ledger, records, splits, cache, `process_clip` steps |
+| `features/` | VideoMAE token extraction + clip artifact paths |
 
 ---
 
