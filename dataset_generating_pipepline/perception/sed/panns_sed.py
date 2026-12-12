@@ -19,7 +19,7 @@ class PANNsSED:
     def __init__(self) -> None:
         from perception.tagger import _ensure_panns_assets, _has_cuda
 
-        _ensure_panns_assets()
+        _ensure_panns_assets(include_sed=True)
         self._sed = None
         self._tagger = None
         self.classes: list[str] = []

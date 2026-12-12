@@ -4,6 +4,21 @@ from __future__ import annotations
 from pathlib import Path
 
 
+def resolve_perception_dir(base: Path, processing_level: str = "high") -> Path:
+    """The per-level perception dir, falling back to the shared legacy one.
+
+    Reading code needs this because artifacts written before the per-level split
+    still live at ``<clip>/perception/``.
+    """
+    per_level = base / "perception" / processing_level
+    if (per_level / "anchors.json").is_file():
+        return per_level
+    legacy = base / "perception"
+    if (legacy / "anchors.json").is_file():
+        return legacy
+    return per_level
+
+
 def clip_paths(
     output_dir: Path,
     video_id: str,
@@ -19,7 +34,12 @@ def clip_paths(
     ann = base / "annotations" / processing_level
     return {
         "base": base,
-        "perception": base / "perception",
+        # Per-level, because LOW and HIGH use different separation settings and a
+        # shared dir meant each run overwrote the other's anchors.json — which
+        # destroys the provenance of the earlier run's cues (their anchor_ids
+        # point at anchors that no longer exist at those times).
+        "perception": base / "perception" / processing_level,
+        "perception_legacy": base / "perception",
         "annotations": ann,
         "tokens": base / "video_tokens.pt",
         "times": base / "token_timestamps.json",

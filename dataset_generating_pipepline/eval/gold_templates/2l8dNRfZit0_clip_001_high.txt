@@ -1,0 +1,32 @@
+# Gold label template — EDIT THIS FILE. See eval/GOLD_PROTOCOL.md
+#
+# EVENT| rows below are DETECTOR SEEDS, not truth. Your job:
+#   - replace every "?" with what you actually hear (source, material, action)
+#   - fix the start time (zoom to 10 ms; this set measures timing to ~15 ms)
+#   - DELETE rows that are not a distinct sound (very common, and a valid edit)
+#   - ADD the sounds the detector missed
+#   - set the type: SFX | DIALOGUE | AMBIENCE | MUSIC | NARRATOR
+#   - unsure of the end? write "END? description" and leave end = start + 0.05
+#
+# Then add, by hand:
+#   BED|AMBIENCE|room tone with distant traffic      (drag a region)
+#   GESTURE|drop_hit|music cuts to sub on the door   (drop_hit drop_out stop
+#                                                     build_up swell stinger mood_turn)
+#   SILENT|helicopter visible behind the car         (visible, NOT audible —
+#                                                     this is the hallucination denominator)
+#
+# ANCHOR| and CUE| rows are the pipeline's current output, shown for comparison.
+# They are IGNORED on import; leave them or delete them as you prefer.
+#
+# Measured (model-free):
+#   duration_s           0.93
+#   density_raw_per_s    10.77
+#   density_seeds_per_s  1.08
+#   n_seeds              1
+#   n_swells             0
+#   beat_confidence      none
+#   lufs                 -28.2
+#   brightness_hz        2430
+#   suggested stratum   dialogue  (override if it is wrong)
+#
+0.015000	0.152000	EVENT|SFX|? [hit high prom=10dB]

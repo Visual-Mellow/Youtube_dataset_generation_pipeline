@@ -1,0 +1,227 @@
+# Gold label template — EDIT THIS FILE. See eval/GOLD_PROTOCOL.md
+#
+# EVENT| rows below are DETECTOR SEEDS, not truth. Your job:
+#   - replace every "?" with what you actually hear (source, material, action)
+#   - fix the start time (zoom to 10 ms; this set measures timing to ~15 ms)
+#   - DELETE rows that are not a distinct sound (very common, and a valid edit)
+#   - ADD the sounds the detector missed
+#   - set the type: SFX | DIALOGUE | AMBIENCE | MUSIC | NARRATOR
+#   - unsure of the end? write "END? description" and leave end = start + 0.05
+#
+# Then add, by hand:
+#   BED|AMBIENCE|room tone with distant traffic      (drag a region)
+#   GESTURE|drop_hit|music cuts to sub on the door   (drop_hit drop_out stop
+#                                                     build_up swell stinger mood_turn)
+#   SILENT|helicopter visible behind the car         (visible, NOT audible —
+#                                                     this is the hallucination denominator)
+#
+# ANCHOR| and CUE| rows are the pipeline's current output, shown for comparison.
+# They are IGNORED on import; leave them or delete them as you prefer.
+#
+# Measured (model-free):
+#   duration_s           30.81
+#   density_raw_per_s    3.57
+#   density_seeds_per_s  0.91
+#   n_seeds              28
+#   n_swells             8
+#   tempo                113.2
+#   beat_confidence      none
+#   pulse_clarity        0.1
+#   lufs                 -24.1
+#   lra_lu               4.1
+#   brightness_hz        2404
+#   suggested stratum   dialogue  (override if it is wrong)
+#
+0.070000	0.120000	ANCHOR|audio_onset|effects|a000
+0.070000	0.570000	CUE|SFX|cinematic whoosh sound
+0.070000	0.570000	CUE|SFX|heavy percussive musical beat
+0.070000	0.570000	CUE|SFX|rhythmic vocal shout sample
+0.160000	0.210000	ANCHOR|audio_onset|dialogue|a001
+0.160000	0.360000	CUE|MUSIC|rhythmic vocal 'hey' shout sample in the soundtrack
+0.450000	0.500000	ANCHOR|audio_onset|dialogue|a002
+0.450000	0.650000	CUE|MUSIC|rhythmic vocal 'hey' shout sample in the soundtrack
+1.333000	1.383000	ANCHOR|motion|visual|a003
+1.410000	1.460000	ANCHOR|audio_onset|dialogue|a004
+1.631000	3.113000	EVENT|SFX|? [hit high prom=9dB]
+1.680000	1.730000	ANCHOR|audio_onset|music|a005
+1.680000	1.930000	CUE|MUSIC|heavy metallic snare and kick drum hit on the beat
+1.840000	2.840000	EVENT|AMBIENCE|? [swell full prom=11dB]
+2.060000	3.060000	EVENT|AMBIENCE|? [swell full prom=10dB]
+2.600000	2.650000	ANCHOR|motion|visual|a006
+2.740000	2.790000	ANCHOR|audio_onset|dialogue|a007
+2.740000	3.540000	CUE|SFX|masked figure crashes through window with a sharp glass shatter and heavy thud
+3.133000	3.183000	ANCHOR|motion|visual|a008
+4.000000	4.050000	ANCHOR|music_boundary|music|a009
+4.000000	4.600000	CUE|MUSIC|deep sub-bass impact aligned with the title card animation
+4.000000	6.000000	CUE|MOVIE_BGM|CONTINUOUS: heavy rhythmic pulse, side-chained to allow for upcoming tactical di
+4.067000	4.117000	ANCHOR|motion|visual|a010
+4.458000	4.682000	EVENT|SFX|? [hit high prom=7dB]
+4.510000	4.560000	ANCHOR|audio_onset|music|a011
+5.000000	5.500000	CUE|SFX|Musical shift
+5.050000	5.100000	ANCHOR|audio_onset|dialogue|a012
+5.550000	5.600000	ANCHOR|audio_onset|dialogue|a013
+5.550000	5.750000	CUE|SFX|sharp metallic snare hit
+5.550000	5.950000	CUE|SFX|metallic click and slide of a rifle being cocked or assembled
+5.733000	5.783000	ANCHOR|motion|visual|a014
+5.820000	5.870000	ANCHOR|audio_onset|dialogue|a015
+5.820000	6.220000	CUE|SFX|mechanical metallic click and slide of a rifle bolt
+6.000000	18.300000	ANCHOR|speech_start|dialogue|a016
+6.000000	18.300000	CUE|DIALOGUE|female voice speaking authoritatively
+6.100000	6.150000	ANCHOR|audio_onset|dialogue|a017
+6.300000	6.350000	ANCHOR|audio_onset|dialogue|a018
+6.500000	6.550000	ANCHOR|music_boundary|music|a019
+6.620000	6.670000	ANCHOR|audio_onset|dialogue|a020
+6.620000	6.920000	CUE|SFX|heavy distorted synth bass thud
+6.667000	6.717000	ANCHOR|motion|visual|a021
+6.753000	6.871000	EVENT|SFX|? [hit full prom=8dB]
+6.770000	6.820000	ANCHOR|audio_onset|dialogue|a022
+7.040000	7.090000	ANCHOR|audio_onset|dialogue|a023
+7.170000	7.220000	ANCHOR|audio_onset|dialogue|a024
+7.340000	7.390000	ANCHOR|audio_onset|music|a025
+7.340000	7.540000	CUE|SFX|sharp metallic snare hit
+7.422000	7.472000	EVENT|SFX|? [hit low prom=7dB]
+7.440000	7.490000	ANCHOR|audio_onset|dialogue|a026
+7.690000	7.740000	ANCHOR|audio_onset|dialogue|a027
+7.850000	7.900000	ANCHOR|audio_onset|dialogue|a028
+7.850000	9.250000	CUE|DIALOGUE|clean female speech, authoritative tactical tone
+7.950000	8.000000	ANCHOR|audio_onset|dialogue|a029
+8.060000	8.110000	ANCHOR|audio_onset|dialogue|a030
+8.060000	8.360000	CUE|SFX|heavy distorted synth bass thud
+8.200000	8.250000	ANCHOR|audio_onset|dialogue|a031
+8.200000	10.000000	CUE|SFX|CONTINUOUS: rhythmic metallic clatter of heavy armor and shields
+8.390000	8.440000	ANCHOR|audio_onset|music|a032
+8.450000	8.500000	ANCHOR|audio_onset|dialogue|a033
+8.667000	8.717000	ANCHOR|motion|visual|a034
+8.675000	8.984000	EVENT|SFX|? [hit high prom=8dB]
+8.710000	8.760000	ANCHOR|audio_onset|dialogue|a035
+8.710000	8.910000	CUE|SFX|sharp metallic snare hit
+8.890000	9.890000	EVENT|AMBIENCE|? [swell full prom=10dB]
+9.391000	10.918000	EVENT|SFX|? [hit high prom=8dB]
+9.400000	9.450000	ANCHOR|motion|visual|a036
+9.450000	9.500000	ANCHOR|audio_onset|music|a037
+9.450000	9.750000	CUE|SFX|heavy distorted synth bass thud
+10.067000	10.117000	ANCHOR|cut|visual|a038
+10.083000	10.220000	EVENT|SFX|? [hit high prom=7dB]
+10.150000	10.200000	ANCHOR|audio_onset|music|a039
+10.290000	11.290000	EVENT|AMBIENCE|? [swell full prom=18dB]
+10.660000	10.710000	ANCHOR|audio_onset|dialogue|a040
+10.660000	10.840000	CUE|DIALOGUE|speech
+10.840000	10.890000	ANCHOR|audio_onset|dialogue|a041
+10.840000	11.060000	CUE|DIALOGUE|speech
+10.840000	11.133000	CUE|SFX|heavy distorted synth bass thud
+11.060000	11.110000	ANCHOR|audio_onset|dialogue|a042
+11.133000	11.183000	ANCHOR|cut|visual|a043
+11.220000	11.270000	ANCHOR|audio_onset|music|a044
+11.220000	11.620000	CUE|SFX|heavy boot crunching on glass shards
+11.800000	11.850000	ANCHOR|motion|visual|a045
+12.200000	12.250000	ANCHOR|audio_onset|dialogue|a046
+12.200000	12.700000	CUE|SFX|heavy metallic clank and mechanical whir
+12.220000	13.407000	EVENT|SFX|? [hit high prom=8dB]
+12.270000	12.320000	ANCHOR|audio_onset|music|a047
+12.500000	12.550000	ANCHOR|music_boundary|music|a048
+12.690000	12.740000	ANCHOR|audio_onset|dialogue|a049
+12.800000	12.850000	ANCHOR|motion|visual|a050
+12.970000	13.020000	ANCHOR|audio_onset|dialogue|a051
+13.340000	13.390000	ANCHOR|audio_onset|dialogue|a052
+13.510000	13.560000	ANCHOR|audio_onset|dialogue|a053
+13.867000	13.917000	ANCHOR|motion|visual|a054
+14.030000	14.080000	ANCHOR|audio_onset|dialogue|a055
+14.030000	15.030000	CUE|SFX|rising low-frequency mechanical energy hum
+14.560000	14.610000	ANCHOR|audio_onset|dialogue|a056
+14.933000	14.983000	ANCHOR|cut|visual|a057
+14.933000	15.083000	CUE|MUSIC|heavy distorted kick drum hit
+14.933000	15.433000	CUE|SFX|intense percussive music transition
+15.090000	15.140000	ANCHOR|audio_onset|music|a058
+15.090000	15.490000	CUE|SFX|bass-heavy cinematic electronic thud
+15.101000	16.157000	EVENT|SFX|? [hit low prom=14dB]
+15.133000	15.183000	ANCHOR|motion|visual|a059
+15.600000	15.650000	ANCHOR|motion|visual|a060
+15.760000	15.810000	ANCHOR|audio_onset|dialogue|a061
+15.760000	16.260000	CUE|DIALOGUE|speech
+15.760000	16.560000	CUE|DIALOGUE|Caitlyn speaking: dismantle
+16.467000	16.517000	ANCHOR|cut|visual|a062
+16.467000	16.567000	CUE|MUSIC|sharp metallic snare hit
+16.720000	16.770000	ANCHOR|audio_onset|dialogue|a063
+16.723000	16.776000	EVENT|SFX|? [hit full prom=7dB]
+16.860000	16.910000	ANCHOR|audio_onset|music|a064
+17.110000	17.160000	ANCHOR|audio_onset|dialogue|a065
+17.230000	17.280000	ANCHOR|audio_onset|dialogue|a066
+17.667000	17.717000	ANCHOR|motion|visual|a067
+17.918000	18.025000	EVENT|SFX|? [hit low prom=7dB]
+18.533000	18.583000	ANCHOR|motion|visual|a068
+18.618000	20.358000	EVENT|SFX|? [hit low prom=8dB]
+18.620000	18.670000	ANCHOR|audio_onset|dialogue|a069
+18.620000	18.920000	CUE|DIALOGUE|Caitlyn speaking: and
+19.110000	20.110000	EVENT|AMBIENCE|? [swell full prom=9dB]
+20.000000	20.050000	ANCHOR|motion|visual|a070
+20.479000	20.641000	EVENT|SFX|? [hit high prom=6dB]
+20.500000	20.550000	ANCHOR|music_boundary|music|a071
+20.580000	23.100000	ANCHOR|speech_start|dialogue|a072
+20.580000	23.100000	CUE|DIALOGUE|Caitlyn speaking: neutralize any agents still loyal to Silco.
+20.702000	20.837000	EVENT|SFX|? [hit high prom=6dB]
+20.740000	20.790000	ANCHOR|audio_onset|dialogue|a073
+20.980000	21.030000	ANCHOR|audio_onset|dialogue|a074
+21.070000	21.120000	ANCHOR|audio_onset|mixture|a075
+21.120000	21.270000	EVENT|SFX|? [swell high prom=24dB]
+21.380000	21.430000	ANCHOR|audio_onset|dialogue|a076
+21.533000	21.583000	ANCHOR|motion|visual|a077
+21.650000	21.700000	ANCHOR|audio_onset|dialogue|a078
+22.118000	24.118000	EVENT|SFX|? [hit low prom=6dB]
+22.150000	22.200000	ANCHOR|audio_onset|dialogue|a079
+22.370000	22.420000	ANCHOR|audio_onset|dialogue|a080
+22.690000	22.740000	ANCHOR|audio_onset|dialogue|a081
+22.733000	22.783000	ANCHOR|motion|visual|a082
+22.850000	22.900000	ANCHOR|audio_onset|dialogue|a083
+23.000000	23.050000	ANCHOR|music_boundary|music|a084
+23.200000	23.250000	ANCHOR|audio_onset|music|a085
+23.556000	25.556000	EVENT|SFX|? [hit high prom=12dB]
+23.560000	30.340000	ANCHOR|speech_start|dialogue|a086
+23.560000	30.340000	CUE|DIALOGUE|female voice speaking with personal, weighted emphasis
+24.040000	25.040000	EVENT|AMBIENCE|? [swell full prom=15dB]
+24.270000	24.320000	ANCHOR|audio_onset|effects|a087
+24.270000	24.570000	CUE|SFX|sharp metallic blade zing with energy resonance
+24.610000	24.660000	ANCHOR|audio_onset|dialogue|a088
+25.000000	25.050000	ANCHOR|music_boundary|music|a089
+25.000000	25.250000	CUE|SFX|heavy cinematic percussion hit with low-end thump
+25.350000	25.400000	ANCHOR|audio_onset|dialogue|a090
+25.467000	25.517000	ANCHOR|motion|visual|a091
+25.690000	25.740000	ANCHOR|audio_onset|music|a092
+25.690000	26.000000	CUE|SFX|heavy cinematic percussion hit with low-end thump
+26.305000	26.744000	EVENT|SFX|? [hit low prom=8dB]
+26.390000	26.743000	EVENT|SFX|? [hit low prom=7dB]
+26.400000	26.450000	ANCHOR|cut|visual|a093
+26.400000	26.900000	CUE|SFX|a short vocalization
+26.400000	26.900000	CUE|SFX|a dull thud or impact sound
+26.400000	26.900000	CUE|SFX|the word 'my' spoken as dialogue
+26.667000	26.717000	ANCHOR|motion|visual|a094
+26.710000	27.350000	EVENT|SFX|? [swell high prom=12dB]
+26.780000	26.830000	ANCHOR|audio_onset|dialogue|a095
+26.780000	27.180000	CUE|DIALOGUE|sharp shout of physical exertion
+26.867000	26.917000	ANCHOR|motion|visual|a096
+27.110000	27.160000	ANCHOR|audio_onset|music|a097
+27.450000	27.500000	ANCHOR|audio_onset|dialogue|a098
+27.667000	27.717000	ANCHOR|cut|visual|a099
+27.667000	27.867000	CUE|MUSIC|heavy distorted industrial kick drum hit
+27.800000	27.850000	ANCHOR|audio_onset|music|a100
+27.860000	27.910000	ANCHOR|audio_onset|effects|a101
+27.860000	28.160000	CUE|SFX|sharp electrical snap surge within the blast
+27.990000	28.040000	ANCHOR|audio_onset|dialogue|a102
+28.180000	28.230000	ANCHOR|audio_onset|effects|a103
+28.180000	28.480000	CUE|SFX|secondary electrical surge crackle
+28.493000	30.493000	EVENT|SFX|? [hit low prom=8dB]
+28.500000	28.550000	ANCHOR|audio_onset|music|a104
+28.500000	28.800000	CUE|MUSIC|final heavy industrial drum beat
+28.849000	29.762000	EVENT|SFX|? [hit low prom=13dB]
+28.850000	28.900000	ANCHOR|audio_onset|dialogue|a105
+28.850000	29.350000	CUE|DIALOGUE|sharp intake of breath before whispering
+29.067000	29.117000	ANCHOR|motion|visual|a106
+29.220000	29.270000	ANCHOR|audio_onset|music|a107
+29.733000	29.783000	ANCHOR|cut|visual|a108
+29.900000	29.950000	ANCHOR|audio_onset|dialogue|a109
+29.900000	30.140000	CUE|DIALOGUE|whispered female speech: 'Little'
+30.140000	30.190000	ANCHOR|audio_onset|dialogue|a110
+30.140000	30.630000	CUE|DIALOGUE|whispered female speech: 'sister'
+30.380000	30.430000	ANCHOR|audio_onset|dialogue|a111
+30.630000	30.680000	ANCHOR|audio_onset|effects|a112
+30.630000	30.833000	CUE|SFX|soft magical smoke explosion with airy poof
+30.800000	30.850000	ANCHOR|cut|visual|a113

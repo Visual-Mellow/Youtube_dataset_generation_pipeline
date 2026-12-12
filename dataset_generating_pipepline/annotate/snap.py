@@ -18,7 +18,7 @@ from core.schemas import PipelineConfig
 LOG = logging.getLogger("visualmellow.annotate.snap")
 
 _BED_TYPES = {"AMBIENCE", "MUSIC", "MOVIE_BGM"}
-_SFX_STEMS = {"effects", "mixture"}
+_SFX_STEMS = {"residual", "effects", "mixture"}  # "effects" is the pre-Stage-4 name
 _STOP = {"a", "an", "the", "of", "on", "in", "with", "and", "continuous", "close", "mid", "distant"}
 
 
@@ -52,30 +52,52 @@ def _anchor_t_ms(a: dict[str, Any]) -> float:
     return float(a.get("t_ms") or 0)
 
 
+#: Returned when SED says nothing about an anchor. Also the FLOOR once it does:
+#: see _class_match.
+_CLASS_MATCH_NEUTRAL = 0.5
+
+
 def _class_match(cue: dict[str, Any], anchor: dict[str, Any]) -> float:
-    """SED probability overlap between cue audio_class and anchor SED hints."""
+    """How much the anchor's SED classes support this cue's naming, in [0, 1].
+
+    Enters the cost as ``w_c * (1 - match)``, so higher is cheaper.
+
+    Two things about the scale, both of which were wrong before:
+
+    - An AudioSet label (``"Gunshot, gunfire"``) and a caption (``"a single rifle
+      gunshot"``) share one or two words *by construction*, so a Jaccard-style
+      ratio tops out near 0.5 — below the 0.5 returned for NO hint. A correct
+      class therefore scored **worse than no class at all** (measured: 0.4 vs
+      0.5). A shared token is now a full hit, scaled by the class probability.
+    - The result is floored at the neutral value, so SED evidence can only help.
+      shortcut: no penalty for a non-matching class, because with `eval/gold/`
+      empty there is nothing to calibrate one against — and span-attached hints
+      mean most anchors in a music passage carry "Music" whatever the cue is.
+      Revisit once gold labels exist.
+    """
     sed = anchor.get("sed") or []
     if anchor.get("kind") == "sed_event" and anchor.get("prob") is not None:
         sed = list(sed) + [{"class": anchor.get("class"), "prob": anchor.get("prob"), "group": anchor.get("group")}]
     if not sed:
-        return 0.5  # graceful degrade when SED unavailable
+        return _CLASS_MATCH_NEUTRAL  # graceful degrade when SED is unavailable
     text = str(cue.get("audio_class") or cue.get("audio_prompt") or "").lower()
     tokens = {t for t in re.findall(r"[a-z0-9]+", text) if t not in _STOP}
+    audio_type = str(cue.get("audio_type") or "").upper()
     best = 0.0
     for s in sed:
         label = str(s.get("class") or s.get("label") or "").lower()
         prob = float(s.get("prob") or 0)
         ltoks = {t for t in re.findall(r"[a-z0-9]+", label) if t not in _STOP}
-        overlap = len(tokens & ltoks) / max(1, min(len(tokens), len(ltoks)) if tokens and ltoks else 1)
-        if not tokens or not ltoks:
-            # Group-level soft match via ontology keywords
+        hit = 1.0 if (tokens & ltoks) else 0.0
+        if not hit:
+            # Group-level soft match via the ontology, for labels that share no word.
             group = str(s.get("group") or "")
             if group == "impact" and any(k in text for k in ("hit", "gun", "glass", "bang", "shot", "impact", "punch")):
-                overlap = 0.6
-            elif group == "speech" and str(cue.get("audio_type") or "").upper() in {"DIALOGUE", "NARRATOR"}:
-                overlap = 0.8
-        best = max(best, prob * max(overlap, 0.15))
-    return float(np.clip(best, 0.0, 1.0))
+                hit = 0.6
+            elif group == "speech" and audio_type in {"DIALOGUE", "NARRATOR"}:
+                hit = 0.8
+        best = max(best, prob * hit)
+    return float(np.clip(max(best, _CLASS_MATCH_NEUTRAL), 0.0, 1.0))
 
 
 def _strength_norm(anchor: dict[str, Any]) -> float:
@@ -106,7 +128,7 @@ def snap_cue(
     end_source = "llm"
 
     if a_type == "SFX":
-        anchor = _nearest(anchors, start, kinds={"audio_onset", "sed_event"}, stems={"effects"}, tol_ms=cfg.snap.sfx_snap_ms)
+        anchor = _nearest(anchors, start, kinds={"audio_onset", "sed_event"}, stems={"residual", "effects"}, tol_ms=cfg.snap.sfx_snap_ms)
         if anchor is None:
             anchor = _nearest(anchors, start, kinds={"audio_onset", "sed_event"}, stems={"mixture"}, tol_ms=cfg.snap.sfx_snap_ms)
         if anchor is not None:
@@ -181,6 +203,93 @@ def snap_cue(
     return updated, action
 
 
+#: Which anchor kinds/stems may carry which cue type. Pre-v3 anchors have no
+#: ``role`` field, so this is expressed over ``kind``/``stem``; plan stage 3
+#: replaces it with ROLE_COMPATIBILITY.
+_TYPE_TO_KINDS: dict[str, set[str]] = {
+    "SFX": {"audio_onset", "audio_swell", "sed_event"},
+    "AMBIENCE": {"audio_onset", "audio_swell", "sed_event", "music_boundary", "cut"},
+    "MUSIC": {"audio_onset", "audio_swell", "music_boundary", "sed_event", "cut", "music_gesture"},
+    "MOVIE_BGM": {"music_boundary", "cut", "music_gesture", "audio_onset"},
+    "DIALOGUE": {"speech_start"},
+    "NARRATOR": {"speech_start"},
+}
+
+
+def _role_ok(audio_type: str, anchor: dict[str, Any]) -> bool:
+    """Is this anchor an acceptable carrier for a cue of this type?
+
+    Guards the ``anchor_id`` shortcut: the model naming an anchor is useful, the
+    model putting a gunshot on a speech anchor is not.
+
+    v3 anchors carry an explicit ``role``, which is authoritative. Older anchors
+    have only ``kind``/``stem``, so fall back to those.
+    """
+    if anchor.get("role"):
+        from perception.roles import compatible
+
+        return compatible(audio_type, anchor)
+    allowed = _TYPE_TO_KINDS.get(str(audio_type).upper())
+    if not allowed:
+        return False
+    kind = str(anchor.get("kind") or "")
+    if kind not in allowed:
+        return False
+    if str(audio_type).upper() == "SFX" and kind == "audio_onset":
+        # An SFX cue should not land on a dialogue-stem onset (a speech syllable).
+        return str(anchor.get("stem") or "") != "dialogue"
+    return True
+
+
+def _visual_anchors(anchors: Sequence[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Cuts, flashes and intensity changes — PTS-timed, so DSP still owns time."""
+    return [
+        a for a in anchors
+        if str(a.get("role") or "") == "visual" or str(a.get("stem") or "") == "visual"
+    ]
+
+
+def _seen_on_screen(cue: dict[str, Any]) -> bool:
+    """Did the A/V pass actually see this sound happen?
+
+    ``visual_evidence`` is the discriminating field: the audio-only prompt is told
+    to leave it empty (it has no picture), so a non-empty value means the pass
+    that could see the frames named the same sound. ``cue_trigger`` is required on
+    every cue and so says nothing.
+    """
+    return bool(str(cue.get("visual_evidence") or "").strip())
+
+
+def _apply_anchor(
+    cue: dict[str, Any],
+    anchor: dict[str, Any],
+    duration_ms: int,
+    *,
+    source: str,
+) -> dict[str, Any]:
+    """Move a cue onto ``anchor`` and record how it got there."""
+    start = int(cue.get("start_time_ms") or 0)
+    dur = int(cue.get("duration_ms") or 100)
+    new_start = int(round(_anchor_t_ms(anchor)))
+    new_end, end_source = _end_from_anchor(anchor, new_start, dur, cue)
+    new_start = max(0, min(new_start, max(duration_ms - 50, 0)))
+    new_end = max(new_start + 50, min(new_end, duration_ms))
+    updated = dict(cue)
+    updated.update(
+        start_time_ms=new_start,
+        end_time_ms=new_end,
+        duration_ms=new_end - new_start,
+        snap_delta_ms=new_start - start,
+        anchor_id=anchor.get("id"),
+        timing_source=anchor.get("timing_source"),
+        uncertainty_ms=anchor.get("uncertainty_ms"),
+        end_source=end_source,
+        assigned_by=source,
+    )
+    updated.setdefault("audibility", "audible")
+    return updated
+
+
 def _end_from_anchor(anchor: dict[str, Any], new_start: int, dur: int, cue: dict[str, Any]) -> tuple[int, str]:
     event_type = str(cue.get("event_type") or "").upper()
     if event_type in {"CONTINUOUS", "SEGMENT", "GLOBAL"}:
@@ -210,9 +319,31 @@ def snap_all_v2(
     w_s = float(getattr(cfg.snap, "w_s", 0.15))
     w_stem = float(getattr(cfg.snap, "w_stem", 0.10))
 
+    # Honour the anchor the model actually chose. The proposer prompt asks it to
+    # name a listed anchor_id and let DSP own the timing, then the old code threw
+    # that away and re-derived everything from start_time_ms — so a correctly
+    # identified anchor could still lose its cue to a louder neighbour.
+    by_id = {str(a.get("id")): a for a in anchors if a.get("id")}
+    direct = 0
     sfx_idx = []
     for i, cue in enumerate(cues):
         a_type = str(cue.get("audio_type") or "").upper()
+        claimed = by_id.get(str(cue.get("anchor_id") or ""))
+        if claimed is not None and _role_ok(a_type, claimed):
+            out[i] = _apply_anchor(cue, claimed, duration_ms, source="llm_anchor_id")
+            action = {
+                "cue_id": cue.get("cue_id"),
+                "action": "retime",
+                "actor": "rule:snap_v2",
+                "before": {"start_time_ms": int(cue.get("start_time_ms") or 0)},
+                "after": {"start_time_ms": out[i]["start_time_ms"]},
+                "evidence": {"anchor_id": claimed.get("id"), "assigned_by": "llm_anchor_id",
+                             "delta_ms": out[i].get("snap_delta_ms")},
+                "reason": f"model named {claimed.get('id')} and its kind/stem is compatible",
+            }
+            actions.append(action)
+            direct += 1
+            continue
         if a_type == "SFX":
             sfx_idx.append(i)
         else:
@@ -222,11 +353,15 @@ def snap_all_v2(
                 action["cue_id"] = updated.get("cue_id")
                 actions.append(action)
 
-    # Candidates: audio_onset + sed_event
+    # Candidates an SFX cue may land on. v3 anchors are filtered by role, so a
+    # gunshot can no longer be assigned to a speech syllable or a music-stem onset
+    # (the old filter accepted any `audio_onset` and charged a 0.10 stem penalty).
     cand_anchors = [
         a for a in anchors
-        if a.get("kind") in {"audio_onset", "sed_event"}
+        if (_role_ok("SFX", a) if a.get("role")
+            else a.get("kind") in {"audio_onset", "audio_swell", "sed_event"})
     ]
+    vis_anchors = _visual_anchors(anchors)
     # Allow impact_times_ms bursts to share anchors — handled after unique assign.
     if not sfx_idx or not cand_anchors:
         for i in sfx_idx:
@@ -267,6 +402,36 @@ def snap_all_v2(
         dur = int(cue.get("duration_ms") or 100)
         aj = assigned_anchor.get(ci)
         if aj is None or cost[ci, aj] > max_cost or aj in used_anchors:
+            # Visual fallback, before rejecting. A sound the picture shows is not a
+            # hallucination just because no onset landed near it: a car engine under
+            # a music bed has no sharp attack, and a coincident louder hit takes the
+            # one anchor the Hungarian assignment allows. Time it from the visual
+            # anchor — a cut/flash/intensity change, PTS-exact — so DSP still owns
+            # the timestamp and the audibility stage can grade the claim.
+            # shortcut: any visual anchor within the assign window will do; it does
+            # not check that the anchor depicts *this* sound. Tighten once Stage 6
+            # can grade the span.
+            vis = _nearest(vis_anchors, start, tol_ms=int(window)) if _seen_on_screen(cue) else None
+            if vis is not None:
+                updated = _apply_anchor(cue, vis, duration_ms, source="visual_anchor")
+                updated["audibility"] = "visual_support"
+                out[cue_i] = updated
+                actions.append({
+                    "cue_id": cue.get("cue_id"),
+                    "action": "retime",
+                    "actor": "rule:snap_v2",
+                    "before": {"start_time_ms": start, "audibility": cue.get("audibility")},
+                    "after": {"start_time_ms": updated["start_time_ms"], "audibility": "visual_support"},
+                    "evidence": {
+                        "anchor_id": vis.get("id"),
+                        "anchor_kind": vis.get("kind"),
+                        "assigned_by": "visual_anchor",
+                        "delta_ms": updated.get("snap_delta_ms"),
+                        "visual_evidence": cue.get("visual_evidence"),
+                    },
+                    "reason": "no audio anchor free, but the picture shows it; timed from the visual anchor",
+                })
+                continue
             # Reject → mark not_audible (verifier will soft-reject).
             updated = dict(cue)
             updated["audibility"] = "not_audible"
@@ -328,7 +493,13 @@ def snap_all_v2(
                 snapped_impacts.append(int(round(_anchor_t_ms(near))) if near else int(it))
             updated["impact_times_ms"] = snapped_impacts
 
-    LOG.info("Snap v2: %d SFX assigned, %d actions", len(used_anchors), len(actions))
+    n_visual = sum(
+        1 for c in out if isinstance(c, dict) and c.get("assigned_by") == "visual_anchor"
+    )
+    LOG.info(
+        "Snap v2: %d via model anchor_id, %d SFX assigned by cost, %d rescued by a visual anchor, %d actions",
+        direct, len(used_anchors), n_visual, len(actions),
+    )
     return out, actions  # type: ignore
 
 

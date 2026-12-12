@@ -1,0 +1,230 @@
+# Gold label template — EDIT THIS FILE. See eval/GOLD_PROTOCOL.md
+#
+# EVENT| rows below are DETECTOR SEEDS, not truth. Your job:
+#   - replace every "?" with what you actually hear (source, material, action)
+#   - fix the start time (zoom to 10 ms; this set measures timing to ~15 ms)
+#   - DELETE rows that are not a distinct sound (very common, and a valid edit)
+#   - ADD the sounds the detector missed
+#   - set the type: SFX | DIALOGUE | AMBIENCE | MUSIC | NARRATOR
+#   - unsure of the end? write "END? description" and leave end = start + 0.05
+#
+# Then add, by hand:
+#   BED|AMBIENCE|room tone with distant traffic      (drag a region)
+#   GESTURE|drop_hit|music cuts to sub on the door   (drop_hit drop_out stop
+#                                                     build_up swell stinger mood_turn)
+#   SILENT|helicopter visible behind the car         (visible, NOT audible —
+#                                                     this is the hallucination denominator)
+#
+# ANCHOR| and CUE| rows are the pipeline's current output, shown for comparison.
+# They are IGNORED on import; leave them or delete them as you prefer.
+#
+# Measured (model-free):
+#   duration_s           30.0
+#   density_raw_per_s    5.23
+#   density_seeds_per_s  1.53
+#   n_seeds              46
+#   n_swells             9
+#   tempo                100.1
+#   beat_confidence      weak
+#   pulse_clarity        0.275
+#   lufs                 -19.6
+#   lra_lu               3.3
+#   brightness_hz        2031
+#   suggested stratum   action  (override if it is wrong)
+#
+0.050000	17.350000	ANCHOR|speech_start|dialogue|a000
+0.050000	17.350000	CUE|DIALOGUE|man asks "Coca-Cola?"
+0.080000	2.080000	EVENT|SFX|? [hit full prom=48dB]
+0.100000	0.150000	ANCHOR|audio_onset|mixture|a001
+0.452000	1.077000	EVENT|SFX|? [hit full prom=19dB]
+0.500000	0.550000	ANCHOR|music_boundary|music|a002
+0.500000	0.600000	CUE|MUSIC|rhythmic metallic tick in music track
+0.500000	0.700000	CUE|MUSIC|melodic vocal 'uuh' hit in music track
+0.566000	0.944000	EVENT|SFX|? [hit full prom=17dB]
+0.681000	0.869000	EVENT|SFX|? [hit full prom=12dB]
+0.720000	0.770000	ANCHOR|audio_onset|mixture|a003
+1.323000	3.323000	EVENT|SFX|? [hit high prom=8dB]
+1.360000	1.410000	ANCHOR|audio_onset|mixture|a004
+1.400000	1.500000	CUE|MUSIC|rhythmic metallic tick in music track
+1.400000	1.550000	CUE|MUSIC|driving soul-pop bass beat
+1.637000	3.637000	EVENT|SFX|? [hit low prom=8dB]
+1.650000	1.700000	ANCHOR|audio_onset|mixture|a005
+1.735000	1.785000	EVENT|SFX|? [hit low prom=7dB]
+1.950000	2.000000	ANCHOR|audio_onset|mixture|a006
+2.110000	2.160000	ANCHOR|audio_onset|mixture|a007
+2.250000	2.300000	ANCHOR|audio_onset|mixture|a008
+2.506000	2.556000	EVENT|SFX|? [hit high prom=6dB]
+2.540000	2.590000	ANCHOR|audio_onset|mixture|a009
+2.690000	2.740000	ANCHOR|audio_onset|mixture|a010
+2.733000	2.783000	ANCHOR|cut|visual|a011
+2.733000	3.600000	CUE|MUSIC|melodic vocal 'uuh' hit in music track
+2.850000	2.900000	ANCHOR|audio_onset|mixture|a012
+3.117000	3.180000	EVENT|SFX|? [hit high prom=7dB]
+3.150000	3.200000	ANCHOR|audio_onset|mixture|a013
+3.277000	5.277000	EVENT|SFX|? [hit low prom=9dB]
+3.407000	5.407000	EVENT|SFX|? [hit high prom=7dB]
+3.450000	3.500000	ANCHOR|audio_onset|mixture|a014
+3.600000	3.650000	ANCHOR|cut|visual|a015
+3.600000	4.000000	CUE|MUSIC|driving soul-pop bass beat
+3.750000	3.800000	ANCHOR|audio_onset|mixture|a016
+4.007000	4.560000	EVENT|SFX|? [hit high prom=7dB]
+4.050000	4.100000	ANCHOR|audio_onset|mixture|a017
+4.350000	4.400000	ANCHOR|audio_onset|mixture|a018
+4.523000	4.573000	EVENT|SFX|? [hit high prom=7dB]
+4.640000	4.690000	ANCHOR|audio_onset|mixture|a019
+4.950000	5.000000	ANCHOR|audio_onset|mixture|a020
+5.100000	5.150000	ANCHOR|audio_onset|mixture|a021
+5.214000	7.214000	EVENT|SFX|? [hit low prom=12dB]
+5.240000	5.290000	ANCHOR|audio_onset|mixture|a022
+5.333000	5.383000	ANCHOR|cut|visual|a023
+5.333000	11.667000	CUE|MUSIC|CONTINUOUS: upbeat soul-pop music with driving bassline and vocal loops
+5.500000	5.550000	ANCHOR|music_boundary|music|a024
+5.740000	5.790000	ANCHOR|audio_onset|mixture|a025
+5.850000	5.900000	ANCHOR|audio_onset|mixture|a026
+6.106000	7.314000	EVENT|SFX|? [hit low prom=8dB]
+6.150000	6.200000	ANCHOR|audio_onset|mixture|a027
+6.425000	7.818000	EVENT|SFX|? [hit high prom=8dB]
+6.450000	6.500000	ANCHOR|audio_onset|mixture|a028
+6.750000	6.800000	ANCHOR|audio_onset|mixture|a029
+7.000000	7.267000	CUE|MUSIC|rhythmic melodic vocal hook 'oh'
+7.070000	7.120000	ANCHOR|audio_onset|mixture|a030
+7.267000	7.317000	ANCHOR|cut|visual|a031
+7.267000	7.467000	CUE|MUSIC|rhythmic melodic vocal hook 'oh'
+7.607000	9.607000	EVENT|SFX|? [hit low prom=8dB]
+7.650000	7.700000	ANCHOR|audio_onset|mixture|a032
+7.950000	8.000000	ANCHOR|audio_onset|mixture|a033
+8.000000	8.050000	ANCHOR|cut|visual|a034
+8.153000	9.087000	EVENT|SFX|? [hit low prom=9dB]
+8.230000	8.280000	ANCHOR|audio_onset|mixture|a035
+8.270000	8.470000	CUE|MUSIC|rhythmic melodic vocal hook 'oh'
+8.550000	8.600000	ANCHOR|audio_onset|mixture|a036
+8.810000	9.017000	EVENT|SFX|? [hit low prom=7dB]
+8.840000	8.890000	ANCHOR|audio_onset|mixture|a037
+8.890000	9.500000	CUE|MUSIC|rhythmic melodic vocal hook 'oh'
+8.933000	8.983000	ANCHOR|motion|visual|a038
+9.170000	9.220000	ANCHOR|audio_onset|mixture|a039
+9.500000	9.550000	ANCHOR|music_boundary|music|a040
+9.760000	9.810000	ANCHOR|audio_onset|mixture|a041
+9.867000	9.917000	ANCHOR|cut|visual|a042
+9.867000	10.067000	CUE|MUSIC|rhythmic melodic vocal hook 'oh'
+10.007000	12.007000	EVENT|SFX|? [hit low prom=7dB]
+10.050000	10.100000	ANCHOR|audio_onset|mixture|a043
+10.350000	10.400000	ANCHOR|audio_onset|mixture|a044
+10.640000	10.690000	ANCHOR|audio_onset|mixture|a045
+10.733000	10.783000	ANCHOR|cut|visual|a046
+10.733000	10.933000	CUE|MUSIC|rhythmic melodic vocal hook 'oh'
+10.950000	11.000000	ANCHOR|audio_onset|mixture|a047
+10.950000	11.450000	CUE|SFX|acoustic guitar strum
+11.206000	12.533000	EVENT|SFX|? [hit high prom=8dB]
+11.250000	11.300000	ANCHOR|audio_onset|mixture|a048
+11.667000	11.717000	ANCHOR|cut|visual|a049
+11.860000	11.910000	ANCHOR|audio_onset|mixture|a050
+12.150000	12.200000	ANCHOR|audio_onset|mixture|a051
+12.409000	14.409000	EVENT|SFX|? [hit low prom=8dB]
+12.740000	12.790000	ANCHOR|audio_onset|mixture|a052
+12.854000	13.139000	EVENT|SFX|? [hit low prom=9dB]
+13.040000	13.090000	ANCHOR|audio_onset|mixture|a053
+13.350000	13.400000	ANCHOR|audio_onset|mixture|a054
+13.533000	13.583000	ANCHOR|cut|visual|a055
+13.533000	13.933000	CUE|MUSIC|rhythmic melodic vocal hook 'ooh-ooh'
+13.607000	15.089000	EVENT|SFX|? [hit high prom=7dB]
+13.640000	13.690000	ANCHOR|audio_onset|mixture|a056
+13.930000	13.980000	ANCHOR|audio_onset|mixture|a057
+14.100000	14.150000	ANCHOR|audio_onset|mixture|a058
+14.140000	14.725000	EVENT|SFX|? [hit high prom=7dB]
+14.250000	14.400000	CUE|SFX|sharp percussive clack of glass bottle on counter
+14.410000	14.660000	CUE|DIALOGUE|woman says 'Oh.'
+14.540000	14.590000	ANCHOR|audio_onset|mixture|a059
+14.667000	14.717000	ANCHOR|cut|visual|a060
+14.700000	15.200000	CUE|DIALOGUE|woman says 'It's Happy Hour!'
+14.850000	14.900000	ANCHOR|audio_onset|mixture|a061
+14.971000	15.089000	EVENT|SFX|? [hit high prom=7dB]
+15.010000	15.060000	ANCHOR|audio_onset|mixture|a062
+15.200000	15.250000	ANCHOR|cut|visual|a063
+15.200000	15.700000	CUE|SFX|woman saying "Oh,"
+15.200000	21.067000	CUE|MUSIC|CONTINUOUS: upbeat soul-pop track with a driving bassline and repetitive, melodi
+15.296000	15.749000	EVENT|SFX|? [hit high prom=22dB]
+15.320000	15.370000	ANCHOR|audio_onset|mixture|a064
+15.680000	15.770000	EVENT|SFX|? [swell high prom=15dB]
+15.800000	15.850000	ANCHOR|cut|visual|a065
+16.000000	16.050000	ANCHOR|music_boundary|music|a066
+16.014000	18.014000	EVENT|SFX|? [hit high prom=23dB]
+16.100000	17.100000	EVENT|AMBIENCE|? [swell full prom=22dB]
+16.700000	16.750000	ANCHOR|audio_onset|mixture|a067
+17.000000	17.050000	ANCHOR|audio_onset|mixture|a068
+17.120000	17.170000	ANCHOR|audio_onset|mixture|a069
+17.467000	17.517000	ANCHOR|cut|visual|a070
+17.493000	17.802000	EVENT|SFX|? [hit high prom=6dB]
+17.520000	17.570000	ANCHOR|audio_onset|mixture|a071
+17.667000	17.717000	ANCHOR|motion|visual|a072
+18.060000	18.110000	ANCHOR|audio_onset|mixture|a073
+18.160000	18.210000	ANCHOR|audio_onset|mixture|a074
+18.350000	23.630000	ANCHOR|speech_start|dialogue|a075
+18.350000	23.630000	CUE|DIALOGUE|female voice saying 'So, you've won a free Coca-Cola.'
+18.610000	18.660000	ANCHOR|audio_onset|mixture|a076
+18.630000	18.890000	EVENT|SFX|? [swell full prom=12dB]
+18.667000	18.717000	ANCHOR|motion|visual|a077
+19.000000	19.050000	ANCHOR|motion|visual|a078
+19.200000	19.250000	ANCHOR|motion|visual|a079
+19.240000	21.240000	EVENT|SFX|? [hit high prom=20dB]
+19.310000	19.360000	ANCHOR|audio_onset|mixture|a080
+19.400000	19.450000	ANCHOR|motion|visual|a081
+19.430000	20.430000	EVENT|AMBIENCE|? [swell full prom=23dB]
+19.710000	19.760000	ANCHOR|audio_onset|mixture|a082
+19.990000	20.820000	EVENT|AMBIENCE|? [swell full prom=22dB]
+20.000000	20.050000	ANCHOR|music_boundary|music|a083
+20.140000	20.190000	ANCHOR|audio_onset|mixture|a084
+20.300000	20.350000	ANCHOR|audio_onset|mixture|a085
+20.410000	20.460000	ANCHOR|audio_onset|mixture|a086
+20.920000	20.970000	ANCHOR|audio_onset|mixture|a087
+21.020000	21.070000	CUE|DIALOGUE|female voice beginning to say 'But...'
+21.067000	21.117000	ANCHOR|cut|visual|a088
+21.067000	21.224000	CUE|MUSIC|noticeable musical swell in volume and energy
+21.067000	21.567000	CUE|SFX|rhythmic drum hit
+21.067000	26.500000	CUE|MUSIC|CONTINUOUS: upbeat soul-pop with driving bass and rhythmic melodic hooks
+21.160000	22.187000	EVENT|SFX|? [hit low prom=17dB]
+21.190000	21.240000	ANCHOR|audio_onset|mixture|a089
+21.300000	21.912000	EVENT|SFX|? [hit high prom=14dB]
+21.490000	21.920000	EVENT|SFX|? [swell high prom=13dB]
+21.700000	21.900000	EVENT|SFX|? [swell high prom=14dB]
+22.070000	22.120000	ANCHOR|audio_onset|mixture|a090
+22.536000	24.536000	EVENT|SFX|? [hit full prom=18dB]
+22.649000	22.990000	EVENT|SFX|? [hit high prom=16dB]
+22.700000	22.750000	ANCHOR|audio_onset|mixture|a091
+22.750000	23.270000	EVENT|SFX|? [swell high prom=29dB]
+23.184000	23.234000	EVENT|SFX|? [hit high prom=6dB]
+23.230000	23.280000	ANCHOR|audio_onset|mixture|a092
+23.440000	23.490000	ANCHOR|audio_onset|mixture|a093
+23.670000	23.720000	ANCHOR|audio_onset|mixture|a094
+23.880000	23.980000	CUE|SFX|percussive drum kick
+23.890000	23.940000	ANCHOR|audio_onset|mixture|a095
+24.142000	26.142000	EVENT|SFX|? [hit high prom=6dB]
+24.160000	24.660000	CUE|DIALOGUE|speech
+24.180000	24.230000	ANCHOR|audio_onset|mixture|a096
+24.460000	24.560000	CUE|SFX|percussive drum kick
+24.470000	24.520000	ANCHOR|audio_onset|mixture|a097
+25.100000	25.150000	ANCHOR|audio_onset|mixture|a098
+25.110000	25.210000	CUE|SFX|percussive drum kick
+25.390000	25.440000	ANCHOR|audio_onset|mixture|a099
+26.010000	26.060000	ANCHOR|audio_onset|mixture|a100
+26.290000	26.790000	CUE|SFX|guitar strum
+26.290000	26.790000	CUE|SFX|drum beat
+26.300000	26.350000	ANCHOR|audio_onset|mixture|a101
+26.500000	26.650000	CUE|MUSIC|muffled kick drum beat
+26.500000	26.967000	CUE|MUSIC|vocalized brand tag: 'Taste the feeling'
+26.551000	26.866000	EVENT|SFX|? [hit low prom=9dB]
+26.610000	26.660000	ANCHOR|audio_onset|mixture|a102
+27.067000	27.117000	ANCHOR|cut|visual|a103
+27.210000	27.410000	CUE|MUSIC|melodic guitar accent
+27.220000	27.270000	ANCHOR|audio_onset|mixture|a104
+27.550000	27.600000	ANCHOR|audio_onset|mixture|a105
+27.790000	27.990000	CUE|MUSIC|melodic guitar accent
+28.380000	28.630000	CUE|MUSIC|rising melodic chime accent
+28.390000	28.440000	ANCHOR|audio_onset|mixture|a106
+28.680000	28.730000	ANCHOR|audio_onset|mixture|a107
+28.860000	29.090000	EVENT|SFX|? [swell high prom=9dB]
+29.300000	29.350000	ANCHOR|audio_onset|mixture|a108
+29.300000	29.800000	CUE|MUSIC|final melodic sting and percussive chime
+29.590000	30.000000	CUE|DIALOGUE|soft vocal reverb decay and breathy tail
+29.600000	29.650000	ANCHOR|audio_onset|mixture|a109
+30.000000	30.050000	ANCHOR|music_boundary|music|a110

@@ -36,7 +36,19 @@ BigVGAN==2.4.0
 # Alternative source if PyPI wheel fails:
 # pip install -e "git+https://github.com/awei-6/BigVGAN.git@main#egg=BigVGAN"
 
+# --- Layer-0 detection + audio judgement (earshot) ---
+# Install with --no-deps so pip cannot renegotiate the torch pin above:
+#     python -m pip install --no-deps -e ./earshot
+# Its DSP half (detect_events, level_envs, music_grid, sync, measure) is
+# model-free and satisfied by the packages already listed here. Its CLAP+AST
+# half (match, describe) pulls ~2.2 GB of weights on first use, cached under
+# ~/.cache/earshot; without them the audibility gate records "unchecked".
+-e ./earshot
+
 # --- Notebooks / diagnostics (data_analysis/, tools/) ---
 matplotlib>=3.8.0
 jupyter>=1.0.0
 ipykernel>=6.0.0
+
+# --- Tests ---
+pytest>=8.0.0

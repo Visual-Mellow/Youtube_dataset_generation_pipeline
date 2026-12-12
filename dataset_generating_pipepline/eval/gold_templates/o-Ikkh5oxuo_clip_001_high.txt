@@ -1,0 +1,424 @@
+# Gold label template — EDIT THIS FILE. See eval/GOLD_PROTOCOL.md
+#
+# EVENT| rows below are DETECTOR SEEDS, not truth. Your job:
+#   - replace every "?" with what you actually hear (source, material, action)
+#   - fix the start time (zoom to 10 ms; this set measures timing to ~15 ms)
+#   - DELETE rows that are not a distinct sound (very common, and a valid edit)
+#   - ADD the sounds the detector missed
+#   - set the type: SFX | DIALOGUE | AMBIENCE | MUSIC | NARRATOR
+#   - unsure of the end? write "END? description" and leave end = start + 0.05
+#
+# Then add, by hand:
+#   BED|AMBIENCE|room tone with distant traffic      (drag a region)
+#   GESTURE|drop_hit|music cuts to sub on the door   (drop_hit drop_out stop
+#                                                     build_up swell stinger mood_turn)
+#   SILENT|helicopter visible behind the car         (visible, NOT audible —
+#                                                     this is the hallucination denominator)
+#
+# ANCHOR| and CUE| rows are the pipeline's current output, shown for comparison.
+# They are IGNORED on import; leave them or delete them as you prefer.
+#
+# Measured (model-free):
+#   duration_s           30.0
+#   density_raw_per_s    3.37
+#   density_seeds_per_s  0.8
+#   n_seeds              24
+#   n_swells             8
+#   tempo                91.9
+#   beat_confidence      none
+#   pulse_clarity        0.046
+#   lufs                 -15.5
+#   lra_lu               17.2
+#   brightness_hz        1061
+#   suggested stratum   dialogue  (override if it is wrong)
+#
+0.020000	0.099800	ANCHOR|sed_event|effects|a000
+0.024000	0.089000	EVENT|SFX|? [hit high prom=11dB]
+0.065000	0.078800	ANCHOR|audio_onset|mixture|a001
+0.125000	0.175000	ANCHOR|audio_onset|mixture|a002
+0.202100	0.210600	ANCHOR|audio_onset|mixture|a003
+0.268400	0.308400	ANCHOR|audio_onset|mixture|a004
+0.365000	0.415000	ANCHOR|audio_onset|mixture|a005
+0.469600	0.549000	ANCHOR|audio_onset|mixture|a006
+0.489000	2.489000	EVENT|SFX|? [hit high prom=8dB]
+0.545000	0.595000	ANCHOR|audio_onset|mixture|a007
+0.585800	0.593300	ANCHOR|audio_onset|mixture|a008
+0.587000	0.637000	EVENT|SFX|? [hit high prom=12dB]
+0.632200	0.724000	ANCHOR|audio_onset|mixture|a009
+0.684000	0.800000	ANCHOR|audio_onset|mixture|a010
+0.760000	0.822800	ANCHOR|audio_onset|mixture|a011
+0.900000	0.950000	ANCHOR|audio_onset|mixture|a012
+0.950000	1.000000	ANCHOR|audio_onset|mixture|a013
+1.000000	1.059000	ANCHOR|audio_onset|mixture|a014
+1.056100	1.060300	ANCHOR|audio_onset|mixture|a015
+1.160000	1.210000	ANCHOR|audio_onset|mixture|a016
+1.255000	1.305000	ANCHOR|audio_onset|mixture|a017
+1.300000	1.361800	ANCHOR|audio_onset|mixture|a018
+1.491200	1.584100	ANCHOR|audio_onset|mixture|a019
+1.496000	1.754000	EVENT|SFX|? [hit high prom=9dB]
+1.555800	1.584100	ANCHOR|audio_onset|mixture|a020
+1.620000	1.670000	ANCHOR|audio_onset|mixture|a021
+1.700000	1.750000	ANCHOR|audio_onset|mixture|a022
+1.775000	1.825000	ANCHOR|audio_onset|mixture|a023
+1.911600	1.924400	ANCHOR|audio_onset|mixture|a024
+1.990000	2.040000	ANCHOR|audio_onset|mixture|a025
+2.065000	2.115000	ANCHOR|audio_onset|mixture|a026
+2.175000	2.211500	ANCHOR|audio_onset|mixture|a027
+2.220000	2.270000	ANCHOR|audio_onset|mixture|a028
+2.280000	2.330000	ANCHOR|audio_onset|mixture|a029
+2.330000	2.381600	ANCHOR|audio_onset|mixture|a030
+2.380000	2.810000	EVENT|SFX|? [swell high prom=14dB]
+2.428300	2.430700	ANCHOR|audio_onset|mixture|a031
+2.579000	2.619000	ANCHOR|audio_onset|mixture|a032
+2.620000	2.670000	ANCHOR|audio_onset|mixture|a033
+2.719000	2.759000	ANCHOR|audio_onset|mixture|a034
+2.850400	2.855900	ANCHOR|audio_onset|mixture|a035
+2.920000	2.970000	ANCHOR|audio_onset|mixture|a036
+2.980000	3.030000	ANCHOR|audio_onset|mixture|a037
+3.115000	3.174000	ANCHOR|audio_onset|mixture|a038
+3.190000	3.240000	ANCHOR|audio_onset|mixture|a039
+3.284000	3.324000	ANCHOR|audio_onset|mixture|a040
+3.371300	3.421300	ANCHOR|audio_onset|mixture|a041
+3.470300	4.100000	ANCHOR|sed_event|effects|a042
+3.590000	3.640000	ANCHOR|audio_onset|mixture|a043
+3.692500	3.794000	ANCHOR|audio_onset|mixture|a044
+3.741000	5.741000	EVENT|SFX|? [hit low prom=22dB]
+3.754000	3.823600	ANCHOR|audio_onset|mixture|a045
+3.900000	3.950000	ANCHOR|audio_onset|mixture|a046
+3.960000	4.010000	ANCHOR|audio_onset|mixture|a047
+4.075000	4.125000	ANCHOR|audio_onset|mixture|a048
+4.130000	4.188000	ANCHOR|audio_onset|mixture|a049
+4.250000	4.308800	ANCHOR|audio_onset|mixture|a050
+4.315000	4.365000	ANCHOR|audio_onset|mixture|a051
+4.435000	4.485000	ANCHOR|audio_onset|mixture|a052
+4.581000	5.859000	EVENT|SFX|? [hit full prom=11dB]
+4.595400	4.688900	ANCHOR|audio_onset|mixture|a053
+4.685000	4.766400	ANCHOR|audio_onset|mixture|a054
+4.693000	6.693000	EVENT|SFX|? [hit high prom=8dB]
+4.746100	4.758500	ANCHOR|audio_onset|mixture|a055
+4.821600	4.829600	ANCHOR|audio_onset|mixture|a056
+4.850000	5.850000	EVENT|AMBIENCE|? [swell high prom=14dB]
+4.865000	4.915000	ANCHOR|audio_onset|mixture|a057
+4.940000	4.990000	ANCHOR|audio_onset|mixture|a058
+5.020000	5.070000	ANCHOR|audio_onset|mixture|a059
+5.105000	5.155000	ANCHOR|audio_onset|mixture|a060
+5.185000	5.235000	ANCHOR|audio_onset|mixture|a061
+5.250000	5.300000	ANCHOR|audio_onset|mixture|a062
+5.324000	5.364000	ANCHOR|audio_onset|mixture|a063
+5.385000	5.435000	ANCHOR|audio_onset|mixture|a064
+5.448000	5.833000	EVENT|SFX|? [hit full prom=13dB]
+5.469000	5.579000	ANCHOR|audio_onset|mixture|a065
+5.539000	5.590000	ANCHOR|audio_onset|mixture|a066
+5.590000	5.640000	ANCHOR|audio_onset|mixture|a067
+5.590000	6.590000	EVENT|AMBIENCE|? [swell high prom=16dB]
+5.725000	5.775000	ANCHOR|audio_onset|mixture|a068
+5.785000	5.835000	ANCHOR|audio_onset|mixture|a069
+5.864000	5.882500	ANCHOR|audio_onset|mixture|a070
+5.930000	5.980000	ANCHOR|audio_onset|mixture|a071
+6.040000	6.090000	ANCHOR|audio_onset|mixture|a072
+6.111800	6.144000	ANCHOR|audio_onset|mixture|a073
+6.180000	6.230000	ANCHOR|audio_onset|mixture|a074
+6.230000	6.280000	ANCHOR|audio_onset|mixture|a075
+6.293000	8.293000	EVENT|SFX|? [hit full prom=21dB]
+6.314000	6.439000	ANCHOR|audio_onset|mixture|a076
+6.399000	6.490000	ANCHOR|audio_onset|mixture|a077
+6.450000	6.500000	ANCHOR|audio_onset|mixture|a078
+6.505000	6.555000	ANCHOR|audio_onset|mixture|a079
+6.575000	6.625000	ANCHOR|audio_onset|mixture|a080
+6.635000	6.685000	ANCHOR|audio_onset|mixture|a081
+6.705000	6.755000	ANCHOR|audio_onset|mixture|a082
+6.750000	6.800000	ANCHOR|audio_onset|mixture|a083
+6.800000	6.859000	ANCHOR|audio_onset|mixture|a084
+6.870000	6.920000	ANCHOR|audio_onset|mixture|a085
+6.915000	6.965300	ANCHOR|audio_onset|mixture|a086
+6.964000	7.004000	ANCHOR|audio_onset|mixture|a087
+7.065000	7.115000	ANCHOR|audio_onset|mixture|a088
+7.148500	7.265900	ANCHOR|audio_onset|mixture|a089
+7.226000	7.323500	ANCHOR|audio_onset|mixture|a090
+7.283500	7.375000	ANCHOR|audio_onset|mixture|a091
+7.307000	9.167000	EVENT|SFX|? [hit low prom=15dB]
+7.335000	7.385000	ANCHOR|audio_onset|mixture|a092
+7.383700	7.480000	ANCHOR|audio_onset|mixture|a093
+7.440000	7.490000	ANCHOR|audio_onset|mixture|a094
+7.505000	7.555000	ANCHOR|audio_onset|mixture|a095
+7.590000	7.640000	ANCHOR|audio_onset|mixture|a096
+7.660000	7.710000	ANCHOR|audio_onset|mixture|a097
+7.751500	7.775000	ANCHOR|audio_onset|mixture|a098
+7.830000	7.880000	ANCHOR|audio_onset|mixture|a099
+7.900000	7.950000	ANCHOR|audio_onset|mixture|a100
+7.991700	8.067800	ANCHOR|audio_onset|mixture|a101
+8.029000	8.796000	EVENT|SFX|? [hit full prom=8dB]
+8.111700	8.157700	ANCHOR|audio_onset|mixture|a102
+8.185000	8.235000	ANCHOR|audio_onset|mixture|a103
+8.310000	9.300000	ANCHOR|sed_event|effects|a104
+8.370300	8.410300	ANCHOR|audio_onset|mixture|a105
+8.415000	8.465000	ANCHOR|audio_onset|mixture|a106
+8.490000	8.540000	ANCHOR|audio_onset|mixture|a107
+8.605000	8.655000	ANCHOR|audio_onset|mixture|a108
+8.665000	8.715000	ANCHOR|audio_onset|mixture|a109
+8.830000	8.873000	ANCHOR|audio_onset|mixture|a110
+8.884000	8.889200	ANCHOR|audio_onset|mixture|a111
+8.975000	9.025000	ANCHOR|audio_onset|mixture|a112
+9.030000	9.089000	ANCHOR|audio_onset|mixture|a113
+9.075000	9.125000	ANCHOR|audio_onset|mixture|a114
+9.150000	9.200000	ANCHOR|audio_onset|mixture|a115
+9.245000	9.303500	ANCHOR|audio_onset|mixture|a116
+9.293200	9.302700	ANCHOR|audio_onset|mixture|a117
+9.345000	9.395000	ANCHOR|audio_onset|mixture|a118
+9.445000	9.447800	ANCHOR|audio_onset|mixture|a119
+9.550000	9.600000	ANCHOR|audio_onset|mixture|a120
+9.605000	9.655000	ANCHOR|audio_onset|mixture|a121
+9.660000	9.717800	ANCHOR|audio_onset|mixture|a122
+9.707700	9.794600	ANCHOR|audio_onset|mixture|a123
+9.749000	10.055000	EVENT|SFX|? [hit full prom=12dB]
+9.759000	9.892900	ANCHOR|audio_onset|mixture|a124
+9.930000	9.980000	ANCHOR|audio_onset|mixture|a125
+10.010000	10.060000	ANCHOR|audio_onset|mixture|a126
+10.095000	10.145000	ANCHOR|audio_onset|mixture|a127
+10.192000	10.200000	ANCHOR|audio_onset|mixture|a128
+10.282600	10.288300	ANCHOR|audio_onset|mixture|a129
+10.370000	10.420000	ANCHOR|audio_onset|mixture|a130
+10.416300	10.426700	ANCHOR|audio_onset|mixture|a131
+10.465000	10.519900	ANCHOR|audio_onset|mixture|a132
+10.525000	10.575000	ANCHOR|audio_onset|mixture|a133
+10.671500	10.692400	ANCHOR|audio_onset|mixture|a134
+10.830000	10.888100	ANCHOR|audio_onset|mixture|a135
+10.910000	10.960000	ANCHOR|sed_event|effects|a136
+10.969400	10.972000	ANCHOR|audio_onset|mixture|a137
+11.035000	11.085000	ANCHOR|audio_onset|mixture|a138
+11.085000	11.135000	ANCHOR|audio_onset|mixture|a139
+11.180000	11.222100	ANCHOR|audio_onset|mixture|a140
+11.225000	11.283500	ANCHOR|audio_onset|mixture|a141
+11.305000	11.360300	ANCHOR|audio_onset|mixture|a142
+11.364200	11.369000	ANCHOR|audio_onset|mixture|a143
+11.470000	11.520000	ANCHOR|audio_onset|mixture|a144
+11.545000	11.595000	ANCHOR|audio_onset|mixture|a145
+11.620000	11.670000	ANCHOR|audio_onset|mixture|a146
+11.731100	11.764500	ANCHOR|audio_onset|mixture|a147
+11.795000	11.854700	ANCHOR|audio_onset|mixture|a148
+12.068400	12.077000	ANCHOR|audio_onset|mixture|a149
+12.132900	12.173000	ANCHOR|audio_onset|mixture|a150
+12.225000	12.284000	ANCHOR|audio_onset|mixture|a151
+12.309100	13.000000	ANCHOR|sed_event|effects|a152
+12.354600	12.376200	ANCHOR|audio_onset|mixture|a153
+12.470000	12.520000	ANCHOR|audio_onset|mixture|a154
+12.629000	12.669000	ANCHOR|audio_onset|mixture|a155
+12.710000	12.767900	ANCHOR|audio_onset|mixture|a156
+12.795000	12.845000	ANCHOR|audio_onset|mixture|a157
+12.932300	12.950500	ANCHOR|audio_onset|mixture|a158
+13.000000	13.050000	ANCHOR|audio_onset|mixture|a159
+13.071400	13.123200	ANCHOR|audio_onset|mixture|a160
+13.149800	13.195100	ANCHOR|audio_onset|mixture|a161
+13.205000	13.255000	ANCHOR|audio_onset|mixture|a162
+13.270000	13.320000	ANCHOR|audio_onset|mixture|a163
+13.350000	13.400000	ANCHOR|audio_onset|mixture|a164
+13.405000	13.455000	ANCHOR|audio_onset|mixture|a165
+13.480000	13.489200	ANCHOR|audio_onset|mixture|a166
+13.593600	13.600400	ANCHOR|audio_onset|mixture|a167
+13.655000	13.694000	ANCHOR|audio_onset|mixture|a168
+13.749000	13.811000	ANCHOR|audio_onset|mixture|a169
+13.784000	14.679000	EVENT|SFX|? [hit high prom=10dB]
+13.809000	13.849000	ANCHOR|audio_onset|mixture|a170
+13.875000	13.925000	ANCHOR|audio_onset|mixture|a171
+13.938300	13.978300	ANCHOR|audio_onset|mixture|a172
+13.985000	14.035000	ANCHOR|audio_onset|mixture|a173
+14.110000	14.167700	ANCHOR|audio_onset|mixture|a174
+14.243500	14.268800	ANCHOR|audio_onset|mixture|a175
+14.300000	14.350000	ANCHOR|audio_onset|mixture|a176
+14.350000	14.400000	ANCHOR|audio_onset|mixture|a177
+14.465000	14.515000	ANCHOR|audio_onset|mixture|a178
+14.560000	14.610000	ANCHOR|audio_onset|mixture|a179
+14.690900	14.691000	ANCHOR|audio_onset|mixture|a180
+14.970000	15.020000	ANCHOR|audio_onset|mixture|a181
+15.016800	15.062500	ANCHOR|audio_onset|mixture|a182
+15.078000	15.121300	ANCHOR|audio_onset|mixture|a183
+15.120000	15.170000	ANCHOR|audio_onset|mixture|a184
+15.170000	15.206800	ANCHOR|audio_onset|mixture|a185
+15.275000	15.325000	ANCHOR|audio_onset|mixture|a186
+15.367100	15.391000	ANCHOR|audio_onset|mixture|a187
+15.370000	16.270000	EVENT|AMBIENCE|? [swell high prom=13dB]
+15.427200	15.435300	ANCHOR|audio_onset|mixture|a188
+15.504000	15.544000	ANCHOR|audio_onset|mixture|a189
+15.635000	15.685000	ANCHOR|audio_onset|mixture|a190
+15.685000	15.742800	ANCHOR|audio_onset|mixture|a191
+15.775000	15.825000	ANCHOR|audio_onset|mixture|a192
+15.830000	15.880000	ANCHOR|audio_onset|mixture|a193
+15.909000	15.949000	ANCHOR|audio_onset|mixture|a194
+15.960000	16.010000	ANCHOR|audio_onset|mixture|a195
+16.090600	16.093800	ANCHOR|audio_onset|mixture|a196
+16.185000	16.235000	ANCHOR|audio_onset|mixture|a197
+16.234700	16.244900	ANCHOR|audio_onset|mixture|a198
+16.299100	16.304200	ANCHOR|sed_event|effects|a199
+16.489300	16.530600	ANCHOR|audio_onset|mixture|a200
+16.611500	16.628400	ANCHOR|audio_onset|mixture|a201
+16.690000	29.600000	ANCHOR|sed_event|effects|a202
+16.850000	16.901600	ANCHOR|audio_onset|mixture|a203
+16.900000	18.900000	EVENT|SFX|? [hit high prom=15dB]
+16.929100	17.500000	ANCHOR|sed_event|effects|a204
+16.982000	18.982000	EVENT|SFX|? [hit high prom=18dB]
+17.009000	17.400000	ANCHOR|sed_event|effects|a205
+17.140000	17.260000	EVENT|SFX|? [swell high prom=26dB]
+17.188900	18.400000	ANCHOR|sed_event|effects|a206
+17.225000	19.225000	EVENT|SFX|? [hit low prom=14dB]
+17.241900	17.350000	ANCHOR|audio_onset|mixture|a207
+17.310000	17.323600	ANCHOR|audio_onset|mixture|a208
+17.385000	17.435000	ANCHOR|audio_onset|mixture|a209
+17.470000	17.520000	ANCHOR|audio_onset|mixture|a210
+17.600000	17.650000	ANCHOR|audio_onset|mixture|a211
+17.685000	17.735000	ANCHOR|audio_onset|mixture|a212
+17.755000	17.805000	ANCHOR|audio_onset|mixture|a213
+17.818500	17.858500	ANCHOR|audio_onset|mixture|a214
+17.893200	17.896600	ANCHOR|audio_onset|mixture|a215
+17.935000	17.985000	ANCHOR|audio_onset|mixture|a216
+17.985000	18.035000	ANCHOR|audio_onset|mixture|a217
+18.050000	18.100000	ANCHOR|audio_onset|mixture|a218
+18.110000	19.110000	EVENT|AMBIENCE|? [swell high prom=23dB]
+18.180000	18.230000	ANCHOR|audio_onset|mixture|a219
+18.230000	18.287500	ANCHOR|audio_onset|mixture|a220
+18.300000	18.350000	ANCHOR|audio_onset|mixture|a221
+18.370000	18.430200	ANCHOR|audio_onset|mixture|a222
+18.470000	18.518500	ANCHOR|audio_onset|mixture|a223
+18.518800	18.568800	ANCHOR|audio_onset|mixture|a224
+18.575000	18.618200	ANCHOR|audio_onset|mixture|a225
+18.660600	18.663000	ANCHOR|audio_onset|mixture|a226
+18.745000	18.795000	ANCHOR|audio_onset|mixture|a227
+18.900000	18.958400	ANCHOR|audio_onset|mixture|a228
+18.952000	18.952100	ANCHOR|audio_onset|mixture|a229
+19.025000	19.075000	ANCHOR|audio_onset|mixture|a230
+19.170500	19.194000	ANCHOR|audio_onset|mixture|a231
+19.220600	19.229800	ANCHOR|audio_onset|mixture|a232
+19.270000	19.315300	ANCHOR|audio_onset|mixture|a233
+19.345000	19.395000	ANCHOR|audio_onset|mixture|a234
+19.450000	19.500000	ANCHOR|audio_onset|mixture|a235
+19.640000	19.690000	ANCHOR|audio_onset|mixture|a236
+19.690000	20.690000	EVENT|AMBIENCE|? [swell high prom=17dB]
+19.735000	19.794000	ANCHOR|audio_onset|mixture|a237
+19.813200	19.913700	ANCHOR|audio_onset|mixture|a238
+19.873700	19.955000	ANCHOR|audio_onset|mixture|a239
+19.915000	19.997600	ANCHOR|audio_onset|mixture|a240
+20.000000	20.050000	ANCHOR|audio_onset|mixture|a241
+20.050000	20.100000	ANCHOR|audio_onset|mixture|a242
+20.110000	20.160000	ANCHOR|audio_onset|mixture|a243
+20.204000	20.244000	ANCHOR|audio_onset|mixture|a244
+20.245000	20.294300	ANCHOR|audio_onset|mixture|a245
+20.350000	20.400000	ANCHOR|audio_onset|mixture|a246
+20.395000	20.445000	ANCHOR|audio_onset|mixture|a247
+20.490000	20.540000	ANCHOR|audio_onset|mixture|a248
+20.562300	20.582300	ANCHOR|audio_onset|mixture|a249
+20.635000	20.685000	ANCHOR|audio_onset|mixture|a250
+20.695000	20.745000	ANCHOR|audio_onset|mixture|a251
+20.788700	21.600000	ANCHOR|sed_event|effects|a252
+20.945000	21.011700	ANCHOR|audio_onset|mixture|a253
+21.035000	21.085000	ANCHOR|audio_onset|mixture|a254
+21.095000	21.145000	ANCHOR|audio_onset|mixture|a255
+21.188800	21.280600	ANCHOR|audio_onset|mixture|a256
+21.290000	21.340000	ANCHOR|audio_onset|mixture|a257
+21.370000	21.420000	ANCHOR|audio_onset|mixture|a258
+21.450000	21.500000	ANCHOR|audio_onset|mixture|a259
+21.515000	21.570700	ANCHOR|audio_onset|mixture|a260
+21.611800	21.651900	ANCHOR|audio_onset|mixture|a261
+21.715000	21.765000	ANCHOR|audio_onset|mixture|a262
+21.775000	21.825000	ANCHOR|audio_onset|mixture|a263
+21.835000	21.895400	ANCHOR|audio_onset|mixture|a264
+21.914400	21.917900	ANCHOR|audio_onset|mixture|a265
+21.955000	22.005000	ANCHOR|audio_onset|mixture|a266
+22.025000	22.075000	ANCHOR|audio_onset|mixture|a267
+22.095000	22.145000	ANCHOR|audio_onset|mixture|a268
+22.155000	22.205000	ANCHOR|audio_onset|mixture|a269
+22.220000	22.270000	ANCHOR|audio_onset|mixture|a270
+22.300200	22.306500	ANCHOR|audio_onset|mixture|a271
+22.415000	22.465000	ANCHOR|audio_onset|mixture|a272
+22.485000	22.544000	ANCHOR|audio_onset|mixture|a273
+22.545000	22.595000	ANCHOR|audio_onset|mixture|a274
+22.605000	22.655000	ANCHOR|audio_onset|mixture|a275
+22.690000	22.740000	ANCHOR|audio_onset|mixture|a276
+22.750000	22.803100	ANCHOR|audio_onset|mixture|a277
+22.813900	22.832700	ANCHOR|audio_onset|mixture|a278
+22.855000	22.905000	ANCHOR|audio_onset|mixture|a279
+22.920000	22.970000	ANCHOR|audio_onset|mixture|a280
+22.990000	23.450000	EVENT|SFX|? [swell high prom=10dB]
+23.005000	23.055000	ANCHOR|audio_onset|mixture|a281
+23.114000	23.159800	ANCHOR|audio_onset|mixture|a282
+23.157000	23.181400	ANCHOR|audio_onset|mixture|a283
+23.235000	23.285000	ANCHOR|audio_onset|mixture|a284
+23.315000	23.365000	ANCHOR|audio_onset|mixture|a285
+23.365000	23.415000	ANCHOR|audio_onset|mixture|a286
+23.410000	23.470800	ANCHOR|audio_onset|mixture|a287
+23.460800	23.471100	ANCHOR|audio_onset|mixture|a288
+23.550000	23.609000	ANCHOR|audio_onset|mixture|a289
+23.600000	23.650000	ANCHOR|audio_onset|mixture|a290
+23.650000	23.700000	ANCHOR|audio_onset|mixture|a291
+23.745000	23.795000	ANCHOR|audio_onset|mixture|a292
+23.790600	23.834800	ANCHOR|audio_onset|mixture|a293
+23.920000	23.970000	ANCHOR|audio_onset|mixture|a294
+23.985000	24.035000	ANCHOR|audio_onset|mixture|a295
+24.115000	24.174000	ANCHOR|sed_event|effects|a296
+24.190000	24.240000	ANCHOR|audio_onset|mixture|a297
+24.255000	24.305000	ANCHOR|audio_onset|mixture|a298
+24.405400	24.407500	ANCHOR|audio_onset|mixture|a299
+24.465000	24.523600	ANCHOR|audio_onset|mixture|a300
+24.544600	24.568400	ANCHOR|audio_onset|mixture|a301
+24.759700	24.794700	ANCHOR|audio_onset|mixture|a302
+24.890000	24.940000	ANCHOR|audio_onset|mixture|a303
+24.949000	24.989000	ANCHOR|audio_onset|mixture|a304
+25.035000	25.085000	ANCHOR|audio_onset|mixture|a305
+25.094000	25.134000	ANCHOR|audio_onset|mixture|a306
+25.145000	25.244300	ANCHOR|audio_onset|mixture|a307
+25.195000	25.250000	ANCHOR|audio_onset|mixture|a308
+25.300000	25.350000	ANCHOR|audio_onset|mixture|a309
+25.365000	25.415000	ANCHOR|audio_onset|mixture|a310
+25.460000	25.510000	ANCHOR|audio_onset|mixture|a311
+25.575000	29.000000	ANCHOR|sed_event|effects|a312
+25.630000	25.688700	ANCHOR|audio_onset|mixture|a313
+25.690000	25.740000	ANCHOR|audio_onset|mixture|a314
+25.835000	25.885000	ANCHOR|audio_onset|mixture|a315
+25.875600	25.878500	ANCHOR|audio_onset|mixture|a316
+26.010000	26.060000	ANCHOR|audio_onset|mixture|a317
+26.125000	26.175000	ANCHOR|audio_onset|mixture|a318
+26.195300	26.202100	ANCHOR|audio_onset|mixture|a319
+26.285000	26.341100	ANCHOR|audio_onset|mixture|a320
+26.405000	26.455000	ANCHOR|audio_onset|mixture|a321
+26.465000	26.515000	ANCHOR|audio_onset|mixture|a322
+26.595000	26.645000	ANCHOR|audio_onset|mixture|a323
+26.720000	26.770000	ANCHOR|audio_onset|mixture|a324
+26.790000	26.793800	ANCHOR|audio_onset|mixture|a325
+26.860000	26.910000	ANCHOR|audio_onset|mixture|a326
+26.930000	26.989000	ANCHOR|audio_onset|mixture|a327
+27.055000	27.113100	ANCHOR|audio_onset|mixture|a328
+27.125000	27.174800	ANCHOR|audio_onset|mixture|a329
+27.195000	27.245000	ANCHOR|audio_onset|mixture|a330
+27.245000	27.295000	ANCHOR|audio_onset|mixture|a331
+27.350400	27.357800	ANCHOR|audio_onset|mixture|a332
+27.419000	27.459000	ANCHOR|audio_onset|mixture|a333
+27.480700	27.487800	ANCHOR|audio_onset|mixture|a334
+27.560000	27.610000	ANCHOR|audio_onset|mixture|a335
+27.625000	27.675000	ANCHOR|audio_onset|mixture|a336
+27.715000	27.771700	ANCHOR|audio_onset|mixture|a337
+27.785000	27.835000	ANCHOR|audio_onset|mixture|a338
+27.855600	27.972600	ANCHOR|audio_onset|mixture|a339
+27.933400	27.991900	ANCHOR|audio_onset|mixture|a340
+28.045000	28.095000	ANCHOR|audio_onset|mixture|a341
+28.095900	28.271700	ANCHOR|audio_onset|mixture|a342
+28.256600	28.259800	ANCHOR|audio_onset|mixture|a343
+28.330000	28.380000	ANCHOR|audio_onset|mixture|a344
+28.375000	28.425000	ANCHOR|audio_onset|mixture|a345
+28.485000	28.544000	ANCHOR|audio_onset|mixture|a346
+28.560000	28.610000	ANCHOR|audio_onset|mixture|a347
+28.605000	28.655000	ANCHOR|audio_onset|mixture|a348
+28.705000	28.755000	ANCHOR|audio_onset|mixture|a349
+28.775600	28.815700	ANCHOR|audio_onset|mixture|a350
+28.850000	28.900000	ANCHOR|audio_onset|mixture|a351
+28.938600	28.945400	ANCHOR|audio_onset|mixture|a352
+29.015000	29.074000	ANCHOR|audio_onset|mixture|a353
+29.100000	29.155100	ANCHOR|audio_onset|mixture|a354
+29.170000	29.220000	ANCHOR|audio_onset|mixture|a355
+29.215800	29.265800	ANCHOR|audio_onset|mixture|a356
+29.295000	29.345000	ANCHOR|audio_onset|mixture|a357
+29.355000	29.414000	ANCHOR|audio_onset|mixture|a358
+29.405000	29.455000	ANCHOR|audio_onset|mixture|a359
+29.490000	29.540000	ANCHOR|audio_onset|mixture|a360
+29.545000	29.595000	ANCHOR|audio_onset|mixture|a361
+29.640000	29.690000	ANCHOR|audio_onset|mixture|a362
+29.720000	29.770000	ANCHOR|audio_onset|mixture|a363
+29.775000	29.825000	ANCHOR|audio_onset|mixture|a364
+29.830000	29.880000	ANCHOR|audio_onset|mixture|a365

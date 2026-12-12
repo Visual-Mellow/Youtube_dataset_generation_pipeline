@@ -1,0 +1,192 @@
+# Gold label template — EDIT THIS FILE. See eval/GOLD_PROTOCOL.md
+#
+# EVENT| rows below are DETECTOR SEEDS, not truth. Your job:
+#   - replace every "?" with what you actually hear (source, material, action)
+#   - fix the start time (zoom to 10 ms; this set measures timing to ~15 ms)
+#   - DELETE rows that are not a distinct sound (very common, and a valid edit)
+#   - ADD the sounds the detector missed
+#   - set the type: SFX | DIALOGUE | AMBIENCE | MUSIC | NARRATOR
+#   - unsure of the end? write "END? description" and leave end = start + 0.05
+#
+# Then add, by hand:
+#   BED|AMBIENCE|room tone with distant traffic      (drag a region)
+#   GESTURE|drop_hit|music cuts to sub on the door   (drop_hit drop_out stop
+#                                                     build_up swell stinger mood_turn)
+#   SILENT|helicopter visible behind the car         (visible, NOT audible —
+#                                                     this is the hallucination denominator)
+#
+# ANCHOR| and CUE| rows are the pipeline's current output, shown for comparison.
+# They are IGNORED on import; leave them or delete them as you prefer.
+#
+# Measured (model-free):
+#   duration_s           30.39
+#   density_raw_per_s    3.52
+#   density_seeds_per_s  0.99
+#   n_seeds              30
+#   n_swells             9
+#   tempo                170.7
+#   beat_confidence      clear
+#   pulse_clarity        0.382
+#   lufs                 -24.1
+#   lra_lu               10.2
+#   brightness_hz        1575
+#   suggested stratum   dialogue  (override if it is wrong)
+#
+0.043000	2.043000	EVENT|SFX|? [hit full prom=57dB]
+0.070000	0.120000	ANCHOR|audio_onset|music|a000
+0.500000	0.550000	ANCHOR|music_boundary|music|a001
+0.500000	0.900000	CUE|AMBIENCE|low-end atmospheric swell
+0.560000	0.610000	ANCHOR|audio_onset|dialogue|a002
+2.933000	2.983000	ANCHOR|motion|visual|a003
+3.200000	6.000000	CUE|MOVIE_BGM|CONTINUOUS: rhythmic industrial-percussive music bed with driving tempo
+4.080000	5.900000	ANCHOR|speech_start|dialogue|a004
+4.080000	5.900000	CUE|DIALOGUE|deep, authoritative female voiceover
+4.426000	5.232000	EVENT|SFX|? [hit high prom=8dB]
+4.470000	4.520000	ANCHOR|audio_onset|dialogue|a005
+4.620000	4.670000	ANCHOR|audio_onset|effects|a006
+4.720000	4.770000	ANCHOR|audio_onset|dialogue|a007
+4.720000	4.920000	CUE|MUSIC|heavy industrial percussion hit
+4.814000	5.508000	EVENT|SFX|? [hit low prom=6dB]
+5.000000	5.500000	CUE|SFX|deep male chant
+5.000000	5.500000	CUE|SFX|musical phrase boundary
+5.000000	5.500000	CUE|SFX|man speaking "Wrath must be met with wrath"
+5.000000	5.600000	CUE|DIALOGUE|deep, authoritative female voiceover finishing a sentence
+5.000000	11.000000	CUE|MUSIC|CONTINUOUS: driving industrial-percussive score with rhythmic tribal chanting
+5.160000	5.210000	ANCHOR|audio_onset|dialogue|a008
+5.360000	5.410000	ANCHOR|audio_onset|dialogue|a009
+5.360000	5.560000	CUE|MUSIC|heavy industrial percussion hit
+5.629000	5.856000	EVENT|SFX|? [hit high prom=7dB]
+5.660000	5.710000	ANCHOR|audio_onset|dialogue|a010
+5.660000	5.860000	CUE|MUSIC|heavy industrial percussion hit with vocal mantra accent
+5.660000	5.860000	CUE|MUSIC|rhythmic industrial percussive hit with vocal chant syllable
+5.990000	6.040000	ANCHOR|audio_onset|dialogue|a011
+5.990000	6.040000	CUE|MUSIC|heavy industrial percussion hit with vocal mantra accent
+5.990000	6.190000	CUE|MUSIC|rhythmic industrial percussive hit with vocal chant syllable
+6.467000	6.517000	ANCHOR|motion|visual|a012
+6.467000	6.767000	CUE|SFX|heavy metallic thud of an armored boot stepping onto a hard surface
+6.590000	7.590000	EVENT|AMBIENCE|? [swell high prom=18dB]
+6.600000	6.650000	ANCHOR|audio_onset|dialogue|a013
+6.811000	7.187000	EVENT|SFX|? [hit high prom=10dB]
+6.850000	6.900000	ANCHOR|audio_onset|music|a014
+7.000000	7.050000	ANCHOR|music_boundary|music|a015
+7.000000	7.200000	CUE|MUSIC|sharp industrial percussive strike
+7.000000	7.250000	CUE|MUSIC|rhythmic tribal vocal chant accent in cinematic score
+7.360000	7.410000	ANCHOR|audio_onset|dialogue|a016
+7.800000	7.850000	ANCHOR|motion|visual|a017
+7.860000	8.860000	EVENT|AMBIENCE|? [swell full prom=14dB]
+8.100000	8.150000	ANCHOR|audio_onset|dialogue|a018
+8.100000	8.350000	CUE|MUSIC|rhythmic tribal vocal chant accent in cinematic score
+8.800000	8.850000	ANCHOR|audio_onset|dialogue|a019
+9.010000	9.060000	ANCHOR|audio_onset|dialogue|a020
+9.400000	9.450000	ANCHOR|audio_onset|dialogue|a021
+9.400000	9.650000	CUE|MUSIC|rhythmic tribal vocal chant accent in cinematic score
+10.000000	13.500000	CUE|MUSIC|CONTINUOUS: driving, industrial-tribal percussion track
+10.180000	13.220000	ANCHOR|speech_start|dialogue|a022
+10.180000	13.220000	CUE|DIALOGUE|deep, authoritative female voiceover begins a phrase
+10.702000	11.039000	EVENT|SFX|? [hit high prom=10dB]
+10.750000	10.800000	ANCHOR|audio_onset|dialogue|a023
+10.750000	10.950000	CUE|MUSIC|sharp industrial percussive strike
+10.790000	10.900000	EVENT|SFX|? [swell full prom=14dB]
+11.407000	11.472000	EVENT|SFX|? [hit high prom=11dB]
+11.430000	11.480000	ANCHOR|audio_onset|dialogue|a024
+11.760000	11.810000	ANCHOR|audio_onset|dialogue|a025
+11.965000	12.032000	EVENT|SFX|? [hit high prom=12dB]
+11.980000	12.030000	ANCHOR|audio_onset|dialogue|a026
+12.210000	12.260000	ANCHOR|audio_onset|dialogue|a027
+12.267000	12.317000	ANCHOR|motion|visual|a028
+12.498000	14.498000	EVENT|SFX|? [hit high prom=12dB]
+12.550000	12.600000	ANCHOR|audio_onset|dialogue|a029
+13.003000	13.219000	EVENT|SFX|? [hit high prom=11dB]
+13.040000	13.090000	ANCHOR|audio_onset|dialogue|a030
+13.040000	13.440000	CUE|SFX|heavy metallic clink and mechanical locking sound
+13.230000	13.280000	ANCHOR|audio_onset|music|a031
+13.500000	13.550000	ANCHOR|music_boundary|music|a032
+13.500000	16.000000	CUE|MUSIC|CONTINUOUS: swelling orchestral score with low-end brass and synthetic textures
+13.500000	16.000000	CUE|AMBIENCE|CONTINUOUS: low-frequency engine rumble and synthetic drone
+13.667000	13.717000	ANCHOR|motion|visual|a033
+13.700000	15.700000	EVENT|SFX|? [hit high prom=13dB]
+13.730000	13.780000	ANCHOR|audio_onset|music|a034
+13.930000	14.930000	EVENT|AMBIENCE|? [swell full prom=25dB]
+14.440000	14.490000	ANCHOR|audio_onset|music|a035
+14.580000	15.580000	EVENT|AMBIENCE|? [swell full prom=22dB]
+14.844000	15.001000	EVENT|SFX|? [hit low prom=6dB]
+15.000000	20.500000	CUE|MUSIC|CONTINUOUS: aggressive industrial-percussive music bed with heavy low-end synthe
+15.130000	15.180000	ANCHOR|audio_onset|music|a036
+15.130000	15.430000	CUE|MUSIC|heavy industrial drum hit on music beat
+15.797000	17.797000	EVENT|SFX|? [hit high prom=8dB]
+15.840000	15.890000	ANCHOR|audio_onset|music|a037
+15.840000	16.140000	CUE|MUSIC|heavy industrial drum hit on music beat
+15.933000	15.983000	ANCHOR|motion|visual|a038
+16.200000	16.250000	ANCHOR|audio_onset|music|a039
+16.540000	16.590000	ANCHOR|audio_onset|music|a040
+16.540000	16.840000	CUE|MUSIC|heavy industrial drum hit on music beat
+16.900000	16.950000	ANCHOR|audio_onset|music|a041
+17.200000	17.250000	ANCHOR|motion|visual|a042
+17.260000	17.310000	ANCHOR|audio_onset|music|a043
+17.260000	17.560000	CUE|SFX|heavy industrial drum hit synchronized with rhythmic soldier movement
+17.420000	17.470000	ANCHOR|audio_onset|dialogue|a044
+17.610000	17.660000	ANCHOR|audio_onset|music|a045
+17.880000	17.930000	ANCHOR|audio_onset|effects|a046
+17.880000	18.280000	CUE|SFX|metallic thud of fists hitting armored chests in unison
+18.067000	18.117000	ANCHOR|motion|visual|a047
+18.860000	19.840000	ANCHOR|speech_start|dialogue|a048
+18.860000	19.840000	CUE|DIALOGUE|female voiceover saying 'You will have justice.'
+19.110000	19.800000	EVENT|SFX|? [swell full prom=9dB]
+19.310000	19.360000	ANCHOR|audio_onset|dialogue|a049
+19.480000	19.800000	EVENT|SFX|? [swell full prom=9dB]
+19.520000	19.570000	ANCHOR|audio_onset|dialogue|a050
+19.630000	19.680000	ANCHOR|audio_onset|dialogue|a051
+20.000000	20.500000	CUE|SFX|thump, thud
+20.023000	20.314000	EVENT|SFX|? [hit high prom=12dB]
+20.040000	20.090000	ANCHOR|audio_onset|dialogue|a052
+20.420000	20.470000	ANCHOR|audio_onset|dialogue|a053
+20.500000	20.550000	ANCHOR|music_boundary|music|a054
+20.500000	26.500000	CUE|MUSIC|CONTINUOUS: driving industrial-tribal percussion with electronic pulses
+20.733000	20.783000	ANCHOR|motion|visual|a055
+20.733000	21.000000	CUE|SFX|CONTINUOUS: rising high-pitched mechanical whine and energy hum of hextech rifle
+20.940000	21.940000	EVENT|AMBIENCE|? [swell full prom=13dB]
+21.070000	21.120000	ANCHOR|audio_onset|dialogue|a056
+21.236000	23.236000	EVENT|SFX|? [hit low prom=11dB]
+21.280000	21.330000	ANCHOR|audio_onset|music|a057
+21.467000	21.517000	ANCHOR|motion|visual|a058
+21.655000	23.655000	EVENT|SFX|? [hit high prom=12dB]
+21.700000	21.750000	ANCHOR|audio_onset|music|a059
+22.020000	22.070000	ANCHOR|audio_onset|effects|a060
+22.020000	22.220000	CUE|SFX|sharp mechanical metallic click and lock
+22.133000	22.183000	ANCHOR|motion|visual|a061
+22.298000	23.102000	EVENT|SFX|? [hit high prom=7dB]
+22.360000	22.410000	ANCHOR|audio_onset|music|a062
+22.560000	22.610000	ANCHOR|audio_onset|dialogue|a063
+22.700000	22.750000	ANCHOR|audio_onset|music|a064
+23.200000	23.250000	ANCHOR|audio_onset|dialogue|a065
+23.400000	23.450000	ANCHOR|audio_onset|effects|a066
+23.400000	23.700000	CUE|SFX|heavy mechanical thud and energy pulse
+23.400000	25.800000	CUE|SFX|CONTINUOUS: heavy hydraulic hiss and low-frequency energy hum
+23.533000	23.583000	ANCHOR|motion|visual|a067
+23.590000	23.640000	ANCHOR|audio_onset|music|a068
+23.750000	23.800000	ANCHOR|audio_onset|music|a069
+23.750000	24.750000	CUE|SFX|sequential mechanical shifting and locking pulses
+23.940000	23.990000	ANCHOR|audio_onset|music|a070
+24.130000	24.180000	ANCHOR|audio_onset|music|a071
+24.400000	24.450000	ANCHOR|motion|visual|a072
+25.000000	29.200000	CUE|MUSIC|CONTINUOUS: driving industrial-tribal percussion with aggressive rhythmic pulses
+26.374000	26.717000	EVENT|SFX|? [hit low prom=10dB]
+26.710000	27.710000	EVENT|AMBIENCE|? [swell high prom=22dB]
+26.867000	26.917000	ANCHOR|motion|visual|a073
+26.960000	27.010000	ANCHOR|audio_onset|dialogue|a074
+27.055000	29.055000	EVENT|SFX|? [hit low prom=19dB]
+27.100000	27.150000	ANCHOR|audio_onset|music|a075
+27.100000	27.300000	CUE|MUSIC|prominent industrial percussion hit with metallic timbre
+27.810000	27.860000	ANCHOR|audio_onset|music|a076
+27.810000	28.010000	CUE|MUSIC|prominent industrial percussion hit with metallic timbre
+28.170000	28.220000	ANCHOR|audio_onset|music|a077
+28.485000	28.773000	EVENT|SFX|? [hit high prom=6dB]
+28.520000	28.570000	ANCHOR|audio_onset|music|a078
+28.520000	28.720000	CUE|MUSIC|prominent industrial percussion hit with metallic timbre
+28.880000	28.930000	ANCHOR|audio_onset|music|a079
+29.200000	29.250000	ANCHOR|audio_onset|effects|a080
+29.200000	30.375000	CUE|MUSIC|final heavy orchestral impact with long synthetic reverb decay
+29.716000	30.236000	EVENT|SFX|? [hit low prom=6dB]
+29.780000	29.830000	ANCHOR|audio_onset|music|a081
+30.050000	30.100000	ANCHOR|audio_onset|dialogue|a082
+30.300000	30.350000	ANCHOR|audio_onset|music|a083

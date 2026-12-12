@@ -46,7 +46,7 @@ def with_level(cfg: PipelineConfig, level: ProcessingLevel | str) -> PipelineCon
 def _build_perception(raw: dict[str, Any], anchor_version: int) -> PerceptionConfig:
     perc_raw = _section(raw, "perception")
     flat = {k: v for k, v in perc_raw.items() if k in PerceptionConfig.__dataclass_fields__ and k not in {
-        "onsets_v2", "sed", "video_cues_v2", "fusion",
+        "onsets_v2", "detector", "sed", "video_cues_v2", "fusion",
     }}
     flat["anchor_version"] = int(perc_raw.get("anchor_version", anchor_version))
 
@@ -56,6 +56,9 @@ def _build_perception(raw: dict[str, Any], anchor_version: int) -> PerceptionCon
         ov2_raw["bands_hz"] = tuple(tuple(b) for b in ov2_raw["bands_hz"])
     onsets_v2 = OnsetsV2Config(**_filter_fields(OnsetsV2Config, ov2_raw)) if ov2_raw else OnsetsV2Config()
 
+    det_raw = _section(perc_raw, "detector")
+    detector = DetectorConfig(**_filter_fields(DetectorConfig, det_raw)) if det_raw else DetectorConfig()
+
     sed = SedConfig(**_filter_fields(SedConfig, _section(perc_raw, "sed"))) if _section(perc_raw, "sed") else SedConfig()
     video = VideoCuesV2Config(**_filter_fields(VideoCuesV2Config, _section(perc_raw, "video_cues_v2"))) if _section(perc_raw, "video_cues_v2") else VideoCuesV2Config()
     fusion = FusionConfig(**_filter_fields(FusionConfig, _section(perc_raw, "fusion"))) if _section(perc_raw, "fusion") else FusionConfig()
@@ -64,6 +67,7 @@ def _build_perception(raw: dict[str, Any], anchor_version: int) -> PerceptionCon
     return PerceptionConfig(
         **base,
         onsets_v2=onsets_v2,
+        detector=detector,
         sed=sed,
         video_cues_v2=video,
         fusion=fusion,

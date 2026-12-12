@@ -21,8 +21,15 @@ _TAGGER = None
 _TAGGER_FAILED = False
 
 
-def _ensure_panns_assets() -> None:
-    """panns-inference shells out to ``wget``; fetch labels + Cnn14 via urllib if missing."""
+def _ensure_panns_assets(*, include_sed: bool = False) -> None:
+    """panns-inference shells out to ``wget``; fetch labels + Cnn14 via urllib if missing.
+
+    ``include_sed`` also fetches the **decision-level** checkpoint, which is a
+    separate ~327 MB file. Only the SED backend asks for it: without it
+    ``SoundEventDetection`` raises FileNotFoundError and `PANNsSED` silently
+    degrades to 1 s windowed tagging, which is how HIGH ran at
+    ``panns_cnn14_windowed`` while the config said ``panns_cnn14_sed``.
+    """
     from pathlib import Path
     from urllib.request import urlretrieve
 
@@ -37,6 +44,11 @@ def _ensure_panns_assets() -> None:
             "https://zenodo.org/record/3987831/files/Cnn14_mAP%3D0.431.pth?download=1"
         ),
     }
+    if include_sed:
+        assets["Cnn14_DecisionLevelMax.pth"] = (
+            "https://zenodo.org/record/3987831/files/"
+            "Cnn14_DecisionLevelMax_mAP%3D0.385.pth?download=1"
+        )
     for name, url in assets.items():
         path = root / name
         if path.is_file() and path.stat().st_size > 1000:

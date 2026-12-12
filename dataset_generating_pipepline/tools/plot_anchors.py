@@ -28,7 +28,9 @@ def main() -> None:
     import matplotlib.pyplot as plt
 
     base = args.features_dir / args.video_id / args.clip_id
-    anchors = json.loads((base / "perception" / "anchors.json").read_text(encoding="utf-8"))
+    from features.paths import resolve_perception_dir
+    perception = resolve_perception_dir(base, args.level)
+    anchors = json.loads((perception / "anchors.json").read_text(encoding="utf-8"))
     cues_path = base / "annotations" / args.level / "cue_annotations.json"
     cues = json.loads(cues_path.read_text(encoding="utf-8")) if cues_path.is_file() else {"cues": []}
 
@@ -83,7 +85,7 @@ def main() -> None:
     title = f"{args.video_id}/{args.clip_id} anchors_v{anchors.get('anchor_version', '?')} n={anchors.get('counts', {}).get('total')}"
     fig.suptitle(title)
     fig.tight_layout()
-    out = args.out or (base / "perception" / "debug.png")
+    out = args.out or (perception / "debug.png")
     out.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(out, dpi=120)
     plt.close(fig)

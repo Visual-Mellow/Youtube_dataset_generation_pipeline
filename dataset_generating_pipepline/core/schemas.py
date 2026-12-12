@@ -18,12 +18,20 @@ class SegmentationConfig:
 
 @dataclass(frozen=True)
 class WindowConfig:
-    """Proposer sub-window sizes (HIGH level)."""
+    """Proposer sub-window sizes (HIGH level). See core/windowing.py.
 
-    window_ms: int = 6000
-    window_overlap_ms: int = 1000
+    There is no overlap knob: windows tile the clip and each later one gets
+    ``context_ms`` of *preceding* audio it may listen to but not annotate.
+    ``max_anchors_per_s`` rather than a flat per-window cap, so a longer window
+    does not silently truncate its anchor list.
+    """
+
+    target_ms: int = 15000
+    max_ms: int = 20000
+    min_tail_ms: int = 8000
+    context_ms: int = 5000
     cut_snap_tol_ms: int = 1500
-    max_anchors_per_window: int = 40
+    max_anchors_per_s: float = 10.0
 
 
 @dataclass(frozen=True)
@@ -84,6 +92,43 @@ class OnsetsV2Config:
 
 
 @dataclass(frozen=True)
+class DetectorConfig:
+    """Layer-0 v3 event detector (earshot ``detect_events``, model-free).
+
+    Replaces onsets_v2, which emitted 360 events per 30 s against a 1-4/s target
+    because its median+MAD threshold was purely local (a quiet passage thresholds
+    against its own noise floor) and four bands peak-picked independently.
+
+    ``min_prominence_db`` is the absolute gate v2 never had: contrast over a
+    *running bed*. Measured on the synthetic suite, true impacts sit at ~31-41 dB
+    and noise-floor peaks at <=0.6 dB, so one threshold separates them cleanly.
+    Density on a real clip: no gate 3.9/s, >=3 dB 2.0/s, >=4 dB 1.6/s, >=6 dB 1.2/s.
+    """
+
+    backend: str = "earshot_events"
+    zthr: float = 3.0
+    min_contrast_db: float = 3.0
+    min_gap_ms: float = 30.0
+    min_prominence_db: float = 3.0
+    #: Collapse detections of one sound. A 120 Hz transient has an ambiguous start
+    #: (one cycle is 8 ms) and yields a quiet detection tens of ms before the loud one.
+    nms_ms: float = 80.0
+    #: Per-role density ceiling. Keeps a dense window from flooding the prompt.
+    max_per_s_per_role: float = 4.0
+
+    def as_dict(self) -> dict[str, Any]:
+        return {
+            "backend": self.backend,
+            "zthr": self.zthr,
+            "min_contrast_db": self.min_contrast_db,
+            "min_gap_ms": self.min_gap_ms,
+            "min_prominence_db": self.min_prominence_db,
+            "nms_ms": self.nms_ms,
+            "max_per_s_per_role": self.max_per_s_per_role,
+        }
+
+
+@dataclass(frozen=True)
 class SedConfig:
     enabled: bool = True
     backend: str = "panns_cnn14_sed"
@@ -126,7 +171,14 @@ class FusionConfig:
     w_sed: float = 0.30
     w_snr: float = 0.15
     w_visual: float = 0.15
-    w_beat: float = 0.05
+    #: v2 used this as a PENALTY, which is backwards: a beat-synced edit puts SFX
+    #: on the beat deliberately. v3 records beat_phase/beat_dt_ms as data and
+    #: leaves this at 0 so being on a beat neither helps nor hurts the score.
+    w_beat: float = 0.0
+    #: v3 clusters WITHIN a (stem, role) only, matching the detector's own 30 ms
+    #: min_gap. v2 clustered across stems at 40 ms — wider than the detector's
+    #: gap, so fusion could not dedupe, and an SFX hit on a kick became one anchor.
+    intra_role_cluster_ms: float = 30
 
 
 @dataclass(frozen=True)
@@ -143,6 +195,7 @@ class PerceptionConfig:
     anchor_fps: int = 15
     anchor_version: int = 2
     onsets_v2: OnsetsV2Config = field(default_factory=OnsetsV2Config)
+    detector: DetectorConfig = field(default_factory=DetectorConfig)
     sed: SedConfig = field(default_factory=SedConfig)
     video_cues_v2: VideoCuesV2Config = field(default_factory=VideoCuesV2Config)
     fusion: FusionConfig = field(default_factory=FusionConfig)
@@ -162,6 +215,10 @@ class LevelFlags:
     """Feature toggles that differ between LOW and HIGH."""
 
     audio_only_pass: bool = False
+    #: How many times to sample the audio-only proposer. >1 turns on
+    #: self-consistency: at temperature>0 an invented sound rarely recurs, a real
+    #: one does, and `verifier._rule_consensus` rejects the one-off names.
+    audio_only_votes: int = 1
     llm_judge: bool = False
     separation: bool = False
     per_window_proposer: bool = False

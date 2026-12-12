@@ -18,6 +18,7 @@ from typing import Any, Callable
 from core.schemas import PipelineConfig
 from annotate.prompts import EXPLANATION_PROMPT
 from annotate.proposer import propose_cues
+from annotate.schemas import EXPLANATION_SCHEMA
 from annotate.verifier import verify_cues
 from utils.ui_log import UILogWriter
 
@@ -143,6 +144,11 @@ def annotate_clip(
         audio_bytes: bytes | None = None,
         mime_type: str = "video/mp4",
         video_fps: int | None = None,
+        response_schema: Any = None,
+        validate: Any = None,
+        thinking_level: str | None = None,
+        temperature: float | None = None,
+        seed: int | None = None,
     ) -> Any:
         return _logged_llm_call(
             stage=stage,
@@ -152,6 +158,11 @@ def annotate_clip(
             audio_bytes=audio_bytes,
             mime_type=mime_type,
             video_fps=video_fps,
+            response_schema=response_schema,
+            validate=validate,
+            thinking_level=thinking_level,
+            temperature=temperature,
+            seed=seed,
             llm_log_path=llm_log_path,
             llm_dir=llm_dir,
             call_counter=call_counter,
@@ -205,6 +216,7 @@ def annotate_clip(
             "explanation", cfg.models.explain, explanation_prompt,
             video_bytes=clip_bytes, mime_type="video/mp4",
             video_fps=cfg.perception.gemini_video_fps,
+            response_schema=EXPLANATION_SCHEMA,
         )
         if not isinstance(raw, dict):
             raise RuntimeError("Gemini explanation must be a JSON object")
@@ -413,6 +425,11 @@ def _logged_llm_call(
     query_fn: Callable | None,
     plog: _ClipLogger,
     ui_log: UILogWriter | None = None,
+    response_schema: Any = None,
+    validate: Any = None,
+    thinking_level: str | None = None,
+    temperature: float | None = None,
+    seed: int | None = None,
 ) -> Any:
     """Invoke Gemini (or an injected stub) and persist the call record."""
 
@@ -431,26 +448,48 @@ def _logged_llm_call(
     error = None
     result = None
     raw_text = None
+    gen_config: dict[str, Any] = {}
 
     try:
+        kwargs = dict(
+            video_bytes=video_bytes,
+            audio_bytes=audio_bytes,
+            mime_type=mime_type,
+            video_fps=video_fps,
+        )
         if query_fn is not None:
-            result = query_fn(
-                model, prompt,
-                video_bytes=video_bytes,
-                audio_bytes=audio_bytes,
-                mime_type=mime_type,
-                video_fps=video_fps,
-            )
+            # Test stubs predate the structured-output arguments; only pass them
+            # when the injected callable actually accepts them.
+            try:
+                import inspect
+
+                params = inspect.signature(query_fn).parameters
+                accepts = any(p.kind is p.VAR_KEYWORD for p in params.values())
+                if accepts or "response_schema" in params:
+                    kwargs["response_schema"] = response_schema
+                if accepts or "validate" in params:
+                    kwargs["validate"] = validate
+                for name, value in (("temperature", temperature), ("seed", seed)):
+                    if value is not None and (accepts or name in params):
+                        kwargs[name] = value
+            except (TypeError, ValueError):
+                pass
+            result = query_fn(model, prompt, **kwargs)
         else:
             result = _default_gemini(
                 model, prompt,
-                video_bytes=video_bytes,
-                audio_bytes=audio_bytes,
-                mime_type=mime_type,
-                video_fps=video_fps,
+                response_schema=response_schema,
+                validate=validate,
+                thinking_level=thinking_level,
+                temperature=temperature,
+                seed=seed,
+                **kwargs,
             )
-        if isinstance(result, tuple) and len(result) == 2:
-            result, raw_text = result
+        if isinstance(result, tuple):
+            if len(result) == 3:
+                result, raw_text, gen_config = result
+            elif len(result) == 2:
+                result, raw_text = result
     except Exception as exc:
         error = f"{type(exc).__name__}: {exc}"
         plog.info("LLM %s FAILED: %s", stage, error, step_id=step_id)
@@ -479,6 +518,9 @@ def _logged_llm_call(
             "audio_bytes": len(audio_bytes) if audio_bytes else 0,
             "mime_type": mime_type,
             "video_fps": video_fps,
+            # Recorded so a run is reproducible and a change in output can be
+            # attributed to the prompt rather than to sampling.
+            "generation_config": gen_config,
             "latency_s": round(latency, 3),
             "error": error,
             "raw_response": str(raw_path.name),
@@ -515,6 +557,11 @@ def _default_gemini(
     audio_bytes: bytes | None,
     mime_type: str,
     video_fps: int | None,
+    response_schema: Any = None,
+    validate: Any = None,
+    thinking_level: str | None = None,
+    temperature: float | None = None,
+    seed: int | None = None,
 ) -> Any:
     """Call into Utils.llm.query_gemini_multimodal (repo root on sys.path)."""
     # Ensure repo root is importable.
@@ -535,4 +582,10 @@ def _default_gemini(
         video_bytes=payload,
         mime_type=effective_mime,
         video_fps=video_fps,
+        response_schema=response_schema,
+        validate=validate,
+        thinking_level=thinking_level,
+        temperature=0.0 if temperature is None else temperature,
+        seed=7 if seed is None else seed,
+        retries=1,
     )

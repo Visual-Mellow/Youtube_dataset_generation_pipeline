@@ -123,7 +123,30 @@ run.py
                   └─ export_grounding_queries() → Dataset/metadata/queries.json
 ```
 
-Config lives in `dataset_generating_pipepline/core/pipeline_config.json`. LOW vs HIGH flags, anchor DSP, and prompts are documented in [dataset_generating_pipepline/README_DSP_DATASET.md](dataset_generating_pipepline/README_DSP_DATASET.md).
+Inside one clip the pipeline is two layers, and the split between them is the whole design:
+
+```text
+┌─ Layer 0: DSP owns every timestamp ─────────────────────────────────────────┐
+│ 48 kHz stereo decode → [htdemucs stems] → earshot detect_events (model-free)│
+│ → role + role_confidence → cluster within role → cap per role               │
+│ + whisper word spans · music grid on the music stem · picture cuts          │
+│                                        → perception/<level>/anchors.json    │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌─ Layer 1: the LLM only names ───────────────────────────────────────────────┐
+│ explanation (1 call) → proposer per scene-snapped window: AUDIO-ONLY first, │
+│ then A/V → rule verifier → SNAP onto anchors → merge → Pro judge            │
+│ (keep / drop / relabel, never retime) → annotations/<level>/*.json          │
+└─────────────────────────────────────────────────────────────────────────────┘
+```
+
+Gemini samples video at 1–5 fps, so it cannot see a 20 ms transient: it names sounds, and DSP owns
+the times. Window planning is one function, `core/windowing.py::plan_scene_windows`, shared by clip
+segmentation and the HIGH proposer; windows tile the timeline and each later one carries 5 s of
+context it may hear but not annotate.
+
+Config lives in `dataset_generating_pipepline/core/pipeline_config.json`. **The full code-level
+architecture — every stage's input and output, which model is used where and why, and what changed —
+is [dataset_generating_pipepline/README_DSP_DATASET.md](dataset_generating_pipepline/README_DSP_DATASET.md).**
 
 ## Where the data goes
 
@@ -146,7 +169,7 @@ python dataset_generating_pipepline/video_helpers/download_and_clip.py --url "ht
 python dataset_generating_pipepline/build_dataset.py --video-id VIDEO_ID --processing-level low
 ```
 
-Useful builder flags: `--clip-id clip_000`, `--force`, `--device auto|cpu|cuda`, `--video-model MCG-NJU/videomae-base`, `--gemini-model gemini-3-flash-preview`, `--anchor-version 1|2`.
+Useful builder flags: `--clip-id clip_000`, `--force`, `--device auto|cpu|cuda`, `--video-model MCG-NJU/videomae-base`, `--gemini-model gemini-3-flash-preview`, `--log-level DEBUG`, `--anchor-version 1|2` (A/B against the v3 default).
 
 ## What a run does
 

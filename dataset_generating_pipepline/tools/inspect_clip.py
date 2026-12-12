@@ -98,7 +98,8 @@ def main(argv: list[str] | None = None) -> int:
 
     base = args.features_dir / args.video_id / args.clip_id
     ann = base / "annotations" / args.level
-    anchors = _load(base / "perception" / "anchors.json")
+    from features.paths import resolve_perception_dir
+    anchors = _load(resolve_perception_dir(base, args.level) / "anchors.json")
     cue_doc = _load(ann / "cue_annotations.json") or {}
     rejected_doc = _load(ann / "rejected_cues.json") or {}
     cues = cue_doc.get("cues") or []

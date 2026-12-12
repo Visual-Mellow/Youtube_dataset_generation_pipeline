@@ -59,6 +59,19 @@ JSON schema:
 # Slot-filling cue proposer (LOW: whole clip; HIGH: per window)
 # ---------------------------------------------------------------------------
 
+#: Words that describe a sound's *purpose* rather than the sound. Banned in the
+#: four description fields, and linted in annotate/cues.py::lint_description.
+#: Measured: "an impactful hit to build tension" scored z=2.28 against a span
+#: whose truthful description ("a single isolated rifle gunshot") scored 0.64.
+#: Purpose language scores better than truth, so it has to be excluded by
+#: construction rather than discouraged.
+BANNED_PURPOSE_WORDS = (
+    "tension", "impactful", "cinematic", "dramatic", "emphasise", "emphasize",
+    "signal", "signalling", "signaling", "indicate", "transition", "reveal",
+    "stinger", "sweetener", "to mark", "appearing", "builds", "underscore",
+    "epic", "powerful", "intense", "atmospheric",
+)
+
 PROPOSER_PROMPT = """\
 You are annotating AUDIBLE events in the attached audiovisual clip for a
 beat-sync dataset. The audio track is ground truth. Do NOT invent sounds that
@@ -71,7 +84,7 @@ Clip / window clock:
 - Attached media duration (ms): {clip_duration_ms}
 Every start_time_ms you output MUST be on the ORIGINAL timeline
 (window start ≈ {window_start_ms}, NOT 0).
-
+{context_note}
 Visual-story context (compact; audio is primary):
 {visual_story}
 
@@ -101,58 +114,113 @@ GRANULARITY (critical for beat-sync):
   every hit time inside the span.
 - Do NOT merge distinct hits into one long blob.
 
-DESCRIPTION (audio_class):
-- Concrete caption of what is audible: source, material, mechanism, distance.
-- NO negation clauses ("NOT birds"). Those belong in a later generator prompt.
-- For continuous beds prefix with "CONTINUOUS: ".
+DESCRIBE WHAT YOU HEARD, IN FOUR SEPARATE FIELDS:
+- sound_source  what makes it         "a rifle", "a car door", "a crowd"
+- material   what it is or strikes    "steel", "wood", "glass", "gravel"
+- action     what happens             "fires", "slams", "scrapes", "revs"
+- character  how it sounds            "dry close crack", "boomy and distant"
+Then audio_class is a one-line caption combining them for a human reader.
 
-audio_type ∈ {{SFX, AMBIENCE, MUSIC, DIALOGUE, MOVIE_BGM}}
+NEVER use words for what a sound is FOR in those four fields. Write what it IS.
+  WRONG  sound_source="impact" action="builds tension" character="cinematic, epic"
+  RIGHT  sound_source="a rifle" material="steel" action="fires once" character="dry close crack"
+Banned in those fields: tension, impactful, cinematic, dramatic, epic, powerful,
+intense, atmospheric, emphasise, signal, indicate, transition, reveal, stinger.
+
+ALSO REQUIRED PER CUE:
+- source_audio_context: what you actually HEAR there. Fill this in FIRST, before
+  naming the sound. If you cannot hear anything distinct, say so.
+- audible: true only if you can hear it. If something is clearly VISIBLE but you
+  hear nothing for it, still return the cue with audible=false — do not delete it
+  and do not pretend to hear it. That is recorded separately, not as a sound.
+- alt_hypotheses: 1-2 other sounds this could plausibly be. These are used to
+  test your naming against the audio, so make them genuine alternatives.
+- DIALOGUE/NARRATOR: audio_type must be DIALOGUE or NARRATOR, never SFX, and put
+  the words in `transcript`. A quoted phrase is never an SFX cue.
+
+audio_type ∈ {{SFX, AMBIENCE, MUSIC, MOVIE_BGM, DIALOGUE, NARRATOR}}
 event_type ∈ {{INSTANT, EVENT, CONTINUOUS, SEGMENT, GLOBAL}}
 alignment_relation ∈ {{SYNCHRONOUS, ANTICIPATORY, REACTIVE, CONTEXTUAL, TRANSITIONAL}}
 
-Return JSON ONLY:
+Every cue MUST carry start_time_ms on the ORIGINAL timeline. A cue without a
+start time is discarded, so omit the cue rather than guessing a time.
+
+Example of one well-formed cue:
 {{
-  "cues": [
-    {{
-      "cue_id": "cue_001",
-      "anchor_id": "a041",
-      "audio_type": "SFX",
-      "audio_class": "bottle cap pried off with short carbonation hiss",
-      "cue_trigger": "cashier opens second bottle",
-      "alignment_relation": "SYNCHRONOUS",
-      "event_type": "INSTANT",
-      "start_time_ms": 21190,
-      "duration_ms": 400,
-      "end_time_ms": 21590,
-      "visual_evidence": "hands on bottle at counter",
-      "source_audio_context": "clear pop + hiss in mix",
-      "impact_times_ms": [],
-      "transcript": null
-    }}
-  ]
+  "cue_id": "cue_001",
+  "anchor_id": "a041",
+  "source_audio_context": "a short dull pop then a brief fizz, close and dry",
+  "audible": true,
+  "audio_type": "SFX",
+  "event_type": "INSTANT",
+  "alignment_relation": "SYNCHRONOUS",
+  "sound_source": "a glass bottle cap",
+  "material": "crimped steel on glass",
+  "action": "is pried off, releasing pressure",
+  "character": "dry close pop with a short carbonation hiss",
+  "audio_class": "bottle cap pried off with a short carbonation hiss",
+  "alt_hypotheses": ["a can tab opening", "a cork pulled from a bottle"],
+  "start_time_ms": 21190,
+  "duration_ms": 400,
+  "end_time_ms": 21590,
+  "impact_times_ms": [],
+  "cue_trigger": "cashier opens second bottle",
+  "visual_evidence": "hands on bottle at counter"
 }}
-Omit cues whose audio_class is "none". Clamp all times to the window and to
-the clip duration. Prefer lean, precise lists over sparse blobs.
+
+Clamp all times to the window and to the clip duration. Prefer lean, precise
+lists over sparse blobs. Return JSON matching the schema.
 """
 
 AUDIO_ONLY_PROPOSER_PROMPT = """\
-You are annotating AUDIBLE events from AUDIO ONLY (no video). The attached
-media is the audio track of a window. Invent nothing that is not audible.
+You are identifying sounds from AUDIO ONLY. There is no video, by design: you
+cannot be misled by what is on screen, so your naming is the primary record of
+what is actually in the mix.
 
 Clock (ORIGINAL timeline):
 - Full clip duration (ms): {video_duration_ms}
 - Window: [{window_start_ms}, {window_end_ms}]
 - Attached audio starts at ORIGINAL ms = {clip_origin_ms}
 - Attached audio duration (ms): {clip_duration_ms}
-
-Detected Layer-0 events:
+Every start_time_ms MUST be on the ORIGINAL timeline (window start ≈
+{window_start_ms}, NOT 0). A cue whose start time is missing is discarded.
+{context_note}
+Detected Layer-0 events in this window (times are authoritative — do not shift
+them; prefer naming a listed anchor_id over inventing a time):
 {anchors}
 
-Same slot-filling rules as the A/V pass: name each listed event or "none";
-add missed events only with ±200 ms confidence; keep impacts separate when
->150 ms apart; audio_class is a concrete audible description with no negations.
+TASK — for each listed audio event, either name the sound or skip it if it is
+just music pulse, noise, or nothing nameable. Add a sound we missed only if you
+are confident within ±200 ms. Keep impacts more than ~150 ms apart as SEPARATE
+cues; denser than that, use one CONTINUOUS cue with impact_times_ms.
 
-Return JSON ONLY with the same "cues" schema. Use ORIGINAL-timeline times.
+DESCRIBE WHAT YOU HEARD, IN FOUR SEPARATE FIELDS:
+- sound_source  what makes it         "a rifle", "a car door", "a crowd"
+- material   what it is or strikes    "steel", "wood", "glass", "gravel"
+- action     what happens             "fires", "slams", "scrapes", "revs"
+- character  how it sounds            "dry close crack", "boomy and distant"
+audio_class is a one-line caption combining them.
+
+NEVER describe what a sound is FOR in those four fields — only what it IS.
+Banned there: tension, impactful, cinematic, dramatic, epic, powerful, intense,
+atmospheric, emphasise, signal, indicate, transition, reveal, stinger.
+
+Also required per cue:
+- source_audio_context: what you HEAR, written before you name it.
+- audible: true. (You have no picture, so everything you report is audible.
+  Never return audible=false here.)
+- alt_hypotheses: 1-2 genuine alternatives — these are used to test your naming.
+- Speech: audio_type DIALOGUE or NARRATOR, never SFX, with the words in
+  `transcript`. A quoted phrase is never an SFX cue.
+- visual_evidence and cue_trigger: leave empty. You cannot see the picture, and
+  guessing is how a sound that is not there gets into the dataset.
+
+audio_type ∈ {{SFX, AMBIENCE, MUSIC, MOVIE_BGM, DIALOGUE, NARRATOR}}
+event_type ∈ {{INSTANT, EVENT, CONTINUOUS, SEGMENT, GLOBAL}}
+alignment_relation ∈ {{SYNCHRONOUS, ANTICIPATORY, REACTIVE, CONTEXTUAL, TRANSITIONAL}}
+(with no picture, use SYNCHRONOUS unless the sound is clearly a bed: CONTEXTUAL)
+
+Return JSON matching the schema, with ORIGINAL-timeline times.
 """
 
 # ---------------------------------------------------------------------------
@@ -182,6 +250,12 @@ For EACH cue return a verdict:
 - reason: short justification
 - audio_class: new label ONLY when verdict="relabel"; else omit
 - drop when: not audible, pure visual hallucination, or duplicate of a better cue
+- "Duplicate" means the SAME SOUND described twice. Two DIFFERENT sounds at the
+  same instant, or on the same anchor, are not duplicates and both must be KEPT:
+  a gunshot over a drum hit, a whoosh under an impact, a shell casing after a
+  shot. This is a beat-sync dataset — simultaneous layers are the point. Only
+  call it a duplicate if a generative model given both descriptions would make
+  one sound twice.
 - Extra scrutiny: cues with uncertainty_ms > 60 need stronger audible evidence
   to KEEP; prefer DROP when grounding is weak.
 

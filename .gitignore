@@ -10,6 +10,15 @@ __pycache__/
 # Distribution / packaging
 .Python
 build/
+# ...but dataset_generating_pipepline/build/ is a source package, not a build
+# artifact. Without this exception a fresh clone is missing process_clip.py,
+# records.py and the rest of the per-clip pipeline, and cannot run at all.
+!dataset_generating_pipepline/build/
+!dataset_generating_pipepline/build/**
+# The negation above outranks the earlier __pycache__ rule for paths under it,
+# so re-exclude compiled artifacts explicitly.
+dataset_generating_pipepline/build/**/__pycache__/
+dataset_generating_pipepline/build/**/*.py[codz]
 develop-eggs/
 dist/
 downloads/

@@ -216,6 +216,14 @@ def query_gemini_multimodal(
     mime_type: str,
     api_key: str = "",
     video_fps: Optional[int] = None,
+    response_schema=None,
+    temperature: Optional[float] = 0.0,
+    max_output_tokens: Optional[int] = None,
+    thinking_level: Optional[str] = None,
+    thinking_budget: Optional[int] = None,
+    seed: Optional[int] = 7,
+    retries: int = 1,
+    validate=None,
 ):
     """
     Send text + video/audio to Gemini and return parsed JSON (dict or list).
@@ -225,27 +233,110 @@ def query_gemini_multimodal(
 
     ``video_fps`` (optional) requests a higher frame sampling rate for video
     parts via ``types.VideoMetadata``. Ignored for audio-only mime types.
+
+    Structured output and determinism
+    --------------------------------
+    ``response_schema`` turns on Gemini's JSON mode, so the model cannot return
+    prose, a markdown fence, or a half-finished object. Without it one truncated
+    reply silently costs a whole window of annotations: the caller gets ``None``,
+    the regex repair path invents a shape, or a bare object fails a ``cues`` lookup
+    and reads as "no sounds here".
+
+    ``temperature=0`` and ``seed`` make a run reproducible, so a change in the
+    output can be attributed to a change in the prompt rather than to sampling.
+
+    ``validate`` is an optional ``callable(parsed) -> bool``. A result that parses
+    but is obviously wrong (an empty cue list for a window full of anchors) is
+    retried once rather than accepted, and the reason is logged.
+
+    Returns ``(parsed, raw_text, generation_config_dict)``. Callers that only
+    want the payload can take ``[0]``; ``annotate.orchestrator`` records all three.
     """
     key = api_key or os.getenv("GEMINI_API_KEY") or os.getenv("GOOGLE_API_KEY")
     if not key:
         logger.error("Gemini API key not found in environment.")
-        return None
+        return None, None, {}
     try:
         import google.genai as genai
         from google.genai import types
 
         client = genai.Client(api_key=key)
 
+        cfg_kwargs: dict = {}
+        if temperature is not None:
+            cfg_kwargs["temperature"] = float(temperature)
+        if seed is not None:
+            cfg_kwargs["seed"] = int(seed)
+        if max_output_tokens:
+            cfg_kwargs["max_output_tokens"] = int(max_output_tokens)
+        if response_schema is not None:
+            cfg_kwargs["response_mime_type"] = "application/json"
+            cfg_kwargs["response_schema"] = response_schema
+        if thinking_level or thinking_budget is not None:
+            tk: dict = {}
+            if thinking_level:
+                tk["thinking_level"] = thinking_level
+            if thinking_budget is not None:
+                tk["thinking_budget"] = int(thinking_budget)
+            try:
+                cfg_kwargs["thinking_config"] = types.ThinkingConfig(**tk)
+            except Exception as exc:
+                logger.warning("ThinkingConfig(%s) rejected: %s", tk, exc)
+
+        config = types.GenerateContentConfig(**cfg_kwargs) if cfg_kwargs else None
+        config_log = {k: (v if not hasattr(v, "model_dump") else "…") for k, v in cfg_kwargs.items()}
+        config_log.pop("response_schema", None)
+        config_log["has_response_schema"] = response_schema is not None
+        last_text: Optional[str] = None
+
         def _generate(contents_payload):
-            response = client.models.generate_content(
-                model=model_name,
-                contents=contents_payload,
-            )
-            response_text = getattr(response, "text", None)
-            if not response_text:
-                logger.error("No response text from Gemini (multimodal).")
-                return None
-            return _parse_json_from_llm_text(response_text)
+            nonlocal last_text
+            attempts = max(1, int(retries) + 1)
+            for attempt in range(1, attempts + 1):
+                payload = contents_payload
+                if attempt > 1:
+                    # Nudge, then let JSON mode do the rest.
+                    payload = list(contents_payload) + [
+                        "Your previous reply could not be used. Return ONLY valid JSON "
+                        "matching the schema. Do not truncate the list."
+                    ]
+                response = client.models.generate_content(
+                    model=model_name, contents=payload, config=config,
+                )
+                response_text = getattr(response, "text", None)
+                last_text = response_text
+                if not response_text:
+                    finish = None
+                    try:
+                        finish = str(getattr(response.candidates[0], "finish_reason", None))
+                    except Exception:
+                        pass
+                    logger.error(
+                        "No response text from Gemini (attempt %d/%d, finish_reason=%s)",
+                        attempt, attempts, finish,
+                    )
+                    continue
+                parsed = _parse_json_from_llm_text(response_text)
+                if parsed is None:
+                    logger.error(
+                        "Gemini reply did not parse as JSON (attempt %d/%d, %d chars)",
+                        attempt, attempts, len(response_text),
+                    )
+                    continue
+                if validate is not None:
+                    try:
+                        ok = bool(validate(parsed))
+                    except Exception as exc:
+                        logger.warning("validate() raised: %s", exc)
+                        ok = True
+                    if not ok:
+                        logger.warning(
+                            "Gemini reply parsed but failed validation (attempt %d/%d)",
+                            attempt, attempts,
+                        )
+                        continue
+                return parsed
+            return None
 
         is_audio = (mime_type or "").lower().startswith("audio/")
         part_kwargs: dict = {"data": video_bytes, "mime_type": mime_type}
@@ -262,7 +353,7 @@ def query_gemini_multimodal(
             media_part = types.Part.from_bytes(**part_kwargs)
 
         if len(video_bytes) <= GEMINI_INLINE_VIDEO_MAX_BYTES:
-            return _generate([prompt, media_part])
+            return _generate([prompt, media_part]), last_text, config_log
 
         # Files API path for large videos / audio
         if "mp4" in mime_type:
@@ -287,7 +378,7 @@ def query_gemini_multimodal(
             file_name = getattr(uploaded, "name", None)
             if not file_name:
                 logger.error("Gemini file upload did not return a file name.")
-                return None
+                return None, None, config_log
             active = None
             for _ in range(60):
                 active = client.files.get(name=file_name)
@@ -297,12 +388,12 @@ def query_gemini_multimodal(
                     break
                 if state_name == "FAILED":
                     logger.error("Gemini file processing FAILED.")
-                    return None
+                    return None, None, config_log
                 time.sleep(2)
             else:
                 logger.error("Timeout waiting for Gemini uploaded file to become ACTIVE.")
-                return None
-            return _generate([prompt, active])
+                return None, None, config_log
+            return _generate([prompt, active]), last_text, config_log
         finally:
             if tmp_path and os.path.isfile(tmp_path):
                 try:
@@ -311,7 +402,7 @@ def query_gemini_multimodal(
                     pass
     except Exception as e:
         logger.error(f"Gemini multimodal query failed: {e}", exc_info=True)
-        return None
+        return None, None, {"error": str(e)}
 
 
 

@@ -1,0 +1,518 @@
+# Gold label template — EDIT THIS FILE. See eval/GOLD_PROTOCOL.md
+#
+# EVENT| rows below are DETECTOR SEEDS, not truth. Your job:
+#   - replace every "?" with what you actually hear (source, material, action)
+#   - fix the start time (zoom to 10 ms; this set measures timing to ~15 ms)
+#   - DELETE rows that are not a distinct sound (very common, and a valid edit)
+#   - ADD the sounds the detector missed
+#   - set the type: SFX | DIALOGUE | AMBIENCE | MUSIC | NARRATOR
+#   - unsure of the end? write "END? description" and leave end = start + 0.05
+#
+# Then add, by hand:
+#   BED|AMBIENCE|room tone with distant traffic      (drag a region)
+#   GESTURE|drop_hit|music cuts to sub on the door   (drop_hit drop_out stop
+#                                                     build_up swell stinger mood_turn)
+#   SILENT|helicopter visible behind the car         (visible, NOT audible —
+#                                                     this is the hallucination denominator)
+#
+# ANCHOR| and CUE| rows are the pipeline's current output, shown for comparison.
+# They are IGNORED on import; leave them or delete them as you prefer.
+#
+# Measured (model-free):
+#   duration_s           30.0
+#   density_raw_per_s    3.4
+#   density_seeds_per_s  0.43
+#   n_seeds              13
+#   n_swells             7
+#   tempo                118.9
+#   beat_confidence      none
+#   pulse_clarity        0.147
+#   lufs                 -14.8
+#   lra_lu               8.7
+#   brightness_hz        1895
+#   suggested stratum   ambience  (override if it is wrong)
+#
+0.039000	0.900000	ANCHOR|sed_event|effects|a000
+0.041000	2.041000	EVENT|SFX|? [hit full prom=65dB]
+0.121600	0.145000	ANCHOR|audio_onset|music|a001
+0.169000	0.209000	ANCHOR|audio_onset|dialogue|a002
+0.169000	0.219000	CUE|SFX|rhythmic intro pulse
+0.255000	0.305000	ANCHOR|audio_onset|music|a003
+0.370000	0.420000	ANCHOR|audio_onset|music|a004
+0.370000	0.420000	CUE|SFX|cinematic whoosh
+0.475000	0.525000	ANCHOR|audio_onset|dialogue|a005
+0.520000	0.630000	ANCHOR|audio_onset|dialogue|a006
+0.563200	0.621900	ANCHOR|audio_onset|effects|a007
+0.589000	2.589000	EVENT|SFX|? [hit low prom=17dB]
+0.625000	0.667500	ANCHOR|audio_onset|dialogue|a008
+0.685000	1.300000	ANCHOR|sed_event|effects|a009
+0.685000	1.300000	CUE|SFX|low-frequency synth transition drone
+0.693000	2.693000	EVENT|SFX|? [hit low prom=19dB]
+0.770000	0.850800	ANCHOR|audio_onset|music|a010
+0.894800	0.925200	ANCHOR|audio_onset|dialogue|a011
+1.005000	3.400000	ANCHOR|sed_event|effects|a012
+1.005000	3.400000	CUE|MOVIE_BGM|CONTINUOUS: low-frequency synth drone and sub-bass textures
+1.060000	1.110000	ANCHOR|audio_onset|music|a013
+1.145000	1.195000	ANCHOR|audio_onset|music|a014
+1.190000	1.240000	ANCHOR|audio_onset|effects|a015
+1.255000	1.305000	ANCHOR|audio_onset|dialogue|a016
+1.374000	1.418400	ANCHOR|audio_onset|effects|a017
+1.374000	1.424000	CUE|SFX|deep bass impact thud
+1.460000	1.510000	ANCHOR|audio_onset|dialogue|a018
+1.515000	1.565000	ANCHOR|audio_onset|music|a019
+1.570100	1.610100	ANCHOR|audio_onset|dialogue|a020
+1.676000	1.726000	ANCHOR|audio_onset|music|a021
+1.730000	1.780000	ANCHOR|audio_onset|music|a022
+1.820000	1.876000	CUE|SFX|rising electronic synth swell
+1.820000	1.876200	ANCHOR|audio_onset|effects|a023
+1.875000	1.925000	ANCHOR|audio_onset|effects|a024
+1.925000	1.975000	ANCHOR|audio_onset|music|a025
+2.025000	2.075000	ANCHOR|audio_onset|music|a026
+2.100000	2.150000	ANCHOR|audio_onset|dialogue|a027
+2.190000	2.240000	ANCHOR|audio_onset|dialogue|a028
+2.235000	2.289400	ANCHOR|audio_onset|dialogue|a029
+2.309000	2.349000	ANCHOR|audio_onset|effects|a030
+2.360000	2.410000	ANCHOR|audio_onset|dialogue|a031
+2.405000	2.455000	ANCHOR|audio_onset|music|a032
+2.470000	2.520000	ANCHOR|audio_onset|effects|a033
+2.555000	2.605000	ANCHOR|audio_onset|music|a034
+2.610000	2.669000	ANCHOR|audio_onset|dialogue|a035
+2.665000	2.715000	ANCHOR|audio_onset|music|a036
+2.715000	2.765000	ANCHOR|audio_onset|effects|a037
+2.795000	2.845000	ANCHOR|audio_onset|music|a038
+2.905000	2.955000	ANCHOR|audio_onset|effects|a039
+3.010000	3.060000	ANCHOR|audio_onset|effects|a040
+3.087000	3.137000	ANCHOR|audio_onset|dialogue|a041
+3.140000	3.190000	ANCHOR|audio_onset|effects|a042
+3.190000	3.240000	ANCHOR|audio_onset|effects|a043
+3.260000	3.310000	ANCHOR|audio_onset|music|a044
+3.340000	3.390000	ANCHOR|audio_onset|music|a045
+3.435000	3.485000	ANCHOR|audio_onset|music|a046
+3.435000	4.035000	CUE|MOVIE_BGM|sharp orchestral brass stab stinger
+3.540000	3.590000	ANCHOR|audio_onset|music|a047
+3.585000	3.635000	ANCHOR|audio_onset|effects|a048
+3.655000	3.702800	ANCHOR|audio_onset|effects|a049
+3.717400	3.757400	ANCHOR|audio_onset|effects|a050
+3.814000	3.854000	ANCHOR|audio_onset|music|a051
+3.814000	6.000000	CUE|SFX|rushing wind and air friction
+3.865000	3.915000	ANCHOR|audio_onset|music|a052
+3.910000	3.960000	ANCHOR|audio_onset|effects|a053
+3.954200	3.958200	ANCHOR|audio_onset|music|a054
+3.999000	4.039000	ANCHOR|audio_onset|music|a055
+4.057900	4.097900	ANCHOR|audio_onset|music|a056
+4.120000	4.170000	ANCHOR|audio_onset|music|a057
+4.190000	4.240000	ANCHOR|audio_onset|music|a058
+4.260000	4.310000	ANCHOR|audio_onset|music|a059
+4.260000	6.000000	CUE|MOVIE_BGM|rhythmic orchestral brass pulses
+4.324000	4.364000	ANCHOR|audio_onset|music|a060
+4.394000	4.434000	ANCHOR|audio_onset|music|a061
+4.442800	4.445800	ANCHOR|audio_onset|music|a062
+4.533800	4.586900	ANCHOR|audio_onset|music|a063
+4.585000	4.635000	ANCHOR|audio_onset|music|a064
+4.700000	4.750000	ANCHOR|audio_onset|music|a065
+4.770000	4.829000	ANCHOR|audio_onset|music|a066
+4.814000	4.854000	ANCHOR|audio_onset|dialogue|a067
+4.859000	4.899000	ANCHOR|audio_onset|music|a068
+4.910000	4.960000	ANCHOR|audio_onset|music|a069
+4.980000	5.026300	ANCHOR|audio_onset|music|a070
+5.000000	11.000000	CUE|AMBIENCE|CONTINUOUS: Rushing wind and distant city traffic rumble
+5.033000	5.955000	CUE|MOVIE_BGM|Series of staccato orchestral brass stabs
+5.033200	5.073200	ANCHOR|audio_onset|music|a071
+5.114000	5.154000	ANCHOR|audio_onset|music|a072
+5.165000	5.215000	ANCHOR|audio_onset|music|a073
+5.235000	5.285000	ANCHOR|audio_onset|music|a074
+5.311800	5.351800	ANCHOR|audio_onset|music|a075
+5.369000	5.409000	ANCHOR|audio_onset|music|a076
+5.427900	5.467900	ANCHOR|audio_onset|music|a077
+5.510600	5.514000	ANCHOR|audio_onset|music|a078
+5.560000	5.610000	ANCHOR|audio_onset|music|a079
+5.630000	5.680000	ANCHOR|audio_onset|music|a080
+5.697000	5.699800	ANCHOR|audio_onset|music|a081
+5.753000	5.793100	ANCHOR|audio_onset|music|a082
+5.834000	5.874000	ANCHOR|audio_onset|music|a083
+5.902000	5.942000	ANCHOR|audio_onset|music|a084
+5.955000	6.005000	ANCHOR|audio_onset|music|a085
+6.025000	6.075000	ANCHOR|audio_onset|music|a086
+6.070000	6.120000	ANCHOR|audio_onset|music|a087
+6.140000	6.190000	ANCHOR|audio_onset|music|a088
+6.210000	6.260000	ANCHOR|audio_onset|music|a089
+6.280000	6.330000	ANCHOR|audio_onset|music|a090
+6.325000	6.375000	ANCHOR|audio_onset|effects|a091
+6.402800	6.442800	ANCHOR|audio_onset|effects|a092
+6.484000	6.524000	ANCHOR|audio_onset|effects|a093
+6.484000	7.255000	CUE|SFX|Rapid-fire web-zip whooshes and mechanical tire screeches
+6.535000	6.585000	ANCHOR|audio_onset|effects|a094
+6.605000	6.655000	ANCHOR|audio_onset|effects|a095
+6.650000	6.700000	ANCHOR|audio_onset|effects|a096
+6.728000	6.768000	ANCHOR|audio_onset|effects|a097
+6.809000	6.849000	ANCHOR|audio_onset|effects|a098
+6.860000	6.910000	ANCHOR|audio_onset|effects|a099
+6.930000	6.980000	ANCHOR|audio_onset|effects|a100
+6.975000	7.025000	ANCHOR|audio_onset|effects|a101
+7.064000	7.104000	ANCHOR|audio_onset|effects|a102
+7.115000	7.161200	ANCHOR|audio_onset|dialogue|a103
+7.115000	7.165000	CUE|DIALOGUE|Short vocal grunt of exertion
+7.185000	7.235000	ANCHOR|audio_onset|effects|a104
+7.255000	7.305000	ANCHOR|audio_onset|effects|a105
+7.319000	7.381400	ANCHOR|audio_onset|dialogue|a106
+7.370000	7.485800	ANCHOR|audio_onset|dialogue|a107
+7.440000	7.490000	ANCHOR|audio_onset|dialogue|a108
+7.485000	7.532800	ANCHOR|audio_onset|dialogue|a109
+7.555000	7.602400	ANCHOR|audio_onset|dialogue|a110
+7.625000	7.675000	ANCHOR|audio_onset|dialogue|a111
+7.670000	7.720000	ANCHOR|audio_onset|music|a112
+7.716900	7.718500	ANCHOR|audio_onset|dialogue|a113
+7.765000	7.811300	ANCHOR|audio_onset|dialogue|a114
+7.810000	7.857800	ANCHOR|audio_onset|dialogue|a115
+7.853600	7.857800	ANCHOR|audio_onset|dialogue|a116
+7.950000	8.000000	ANCHOR|audio_onset|dialogue|a117
+8.020000	8.070000	ANCHOR|audio_onset|dialogue|a118
+8.090000	8.140000	ANCHOR|audio_onset|dialogue|a119
+8.135000	8.185000	ANCHOR|audio_onset|dialogue|a120
+8.205000	8.255000	ANCHOR|audio_onset|dialogue|a121
+8.275000	8.325000	ANCHOR|audio_onset|dialogue|a122
+8.362000	8.391800	ANCHOR|audio_onset|dialogue|a123
+8.415000	8.465000	ANCHOR|audio_onset|effects|a124
+8.481700	8.484700	ANCHOR|audio_onset|dialogue|a125
+8.530000	8.580000	ANCHOR|audio_onset|dialogue|a126
+8.600000	8.650000	ANCHOR|audio_onset|dialogue|a127
+8.670000	8.720000	ANCHOR|audio_onset|dialogue|a128
+8.740000	8.790000	ANCHOR|audio_onset|dialogue|a129
+8.817400	8.833000	ANCHOR|audio_onset|dialogue|a130
+8.871300	8.879500	ANCHOR|audio_onset|dialogue|a131
+8.925000	8.975000	ANCHOR|audio_onset|dialogue|a132
+8.995000	9.045000	ANCHOR|audio_onset|dialogue|a133
+9.065000	9.115000	ANCHOR|audio_onset|dialogue|a134
+9.135000	9.185000	ANCHOR|audio_onset|dialogue|a135
+9.180000	9.230000	ANCHOR|audio_onset|dialogue|a136
+9.250000	9.300000	ANCHOR|audio_onset|dialogue|a137
+9.334500	9.343800	ANCHOR|audio_onset|dialogue|a138
+9.390000	9.436400	ANCHOR|audio_onset|dialogue|a139
+9.532800	9.580200	ANCHOR|audio_onset|effects|a140
+9.533000	9.644000	CUE|SFX|Heavy percussive orchestral hit with metallic resonance
+9.549000	11.549000	EVENT|SFX|? [hit full prom=70dB]
+9.575000	9.654800	ANCHOR|audio_onset|dialogue|a141
+9.644000	9.690000	ANCHOR|audio_onset|effects|a142
+9.725000	9.775000	ANCHOR|audio_onset|dialogue|a143
+9.725000	10.332000	CUE|DIALOGUE|Fragmented vocal shout or exertion sound
+9.775000	9.825000	ANCHOR|audio_onset|dialogue|a144
+9.855000	9.905000	ANCHOR|audio_onset|dialogue|a145
+9.950000	10.003000	ANCHOR|audio_onset|dialogue|a146
+9.998200	12.300000	ANCHOR|sed_event|effects|a147
+10.120000	10.170000	ANCHOR|audio_onset|music|a148
+10.215000	10.265000	ANCHOR|audio_onset|dialogue|a149
+10.270000	10.320000	ANCHOR|audio_onset|dialogue|a150
+10.332300	10.380200	ANCHOR|audio_onset|dialogue|a151
+10.397500	10.408600	ANCHOR|audio_onset|dialogue|a152
+10.520000	10.573000	CUE|SFX|sharp air displacement and web-line tension zip
+10.520000	10.573200	ANCHOR|audio_onset|effects|a153
+10.584200	10.633800	ANCHOR|audio_onset|music|a154
+10.635000	10.685000	ANCHOR|audio_onset|effects|a155
+10.635000	10.750000	CUE|SFX|Sharp mechanical zip and air compression snap
+10.710000	10.760000	ANCHOR|audio_onset|music|a156
+10.785000	10.799300	ANCHOR|audio_onset|dialogue|a157
+10.785000	10.880000	CUE|DIALOGUE|Brief vocalization or start of a dialogue line
+10.848800	10.880600	ANCHOR|audio_onset|dialogue|a158
+10.926800	10.976800	ANCHOR|audio_onset|music|a159
+11.050000	11.100000	ANCHOR|audio_onset|dialogue|a160
+11.107500	11.162400	ANCHOR|audio_onset|music|a161
+11.151000	11.401000	CUE|DIALOGUE|strained effort grunt
+11.151200	11.225000	ANCHOR|audio_onset|dialogue|a162
+11.230000	11.280000	ANCHOR|audio_onset|music|a163
+11.295000	11.345000	ANCHOR|audio_onset|dialogue|a164
+11.390000	11.478800	ANCHOR|audio_onset|dialogue|a165
+11.465000	11.515000	ANCHOR|audio_onset|dialogue|a166
+11.580000	11.630000	ANCHOR|audio_onset|dialogue|a167
+11.725000	11.739600	ANCHOR|audio_onset|dialogue|a168
+11.800000	11.850000	ANCHOR|audio_onset|dialogue|a169
+11.850000	11.919700	ANCHOR|audio_onset|dialogue|a170
+11.953100	11.964400	ANCHOR|audio_onset|music|a171
+12.029100	12.079100	ANCHOR|audio_onset|music|a172
+12.217400	12.231200	ANCHOR|audio_onset|dialogue|a173
+12.285000	12.339300	ANCHOR|audio_onset|music|a174
+12.362300	12.445000	ANCHOR|audio_onset|dialogue|a175
+12.429000	12.469000	ANCHOR|audio_onset|effects|a176
+12.429000	12.479000	CUE|SFX|Venom's initial guttural snarl and organic lunge
+12.478200	12.567200	ANCHOR|audio_onset|dialogue|a177
+12.561600	12.635400	ANCHOR|audio_onset|dialogue|a178
+12.625000	12.675000	ANCHOR|audio_onset|music|a179
+12.674000	12.714000	ANCHOR|audio_onset|effects|a180
+12.720000	12.770000	ANCHOR|audio_onset|dialogue|a181
+12.795000	12.845000	ANCHOR|audio_onset|music|a182
+12.845000	12.895000	ANCHOR|audio_onset|music|a183
+12.890000	12.940000	ANCHOR|audio_onset|music|a184
+13.005000	13.055000	ANCHOR|audio_onset|music|a185
+13.065000	13.115000	ANCHOR|audio_onset|music|a186
+13.114100	13.145500	ANCHOR|audio_onset|music|a187
+13.189200	13.252500	ANCHOR|audio_onset|music|a188
+13.234400	13.317800	ANCHOR|audio_onset|music|a189
+13.310200	13.317700	ANCHOR|audio_onset|music|a190
+13.390000	13.440000	ANCHOR|audio_onset|effects|a191
+13.390000	13.890000	CUE|SFX|chaotic sequence of car crashes and metallic debris impacts
+13.450400	13.471200	ANCHOR|audio_onset|effects|a192
+13.519800	13.550900	ANCHOR|audio_onset|effects|a193
+13.561200	13.613600	ANCHOR|audio_onset|effects|a194
+13.605000	13.655000	ANCHOR|audio_onset|music|a195
+13.720000	13.770000	ANCHOR|audio_onset|effects|a196
+13.910000	13.960000	ANCHOR|audio_onset|music|a197
+13.974200	14.030900	ANCHOR|audio_onset|music|a198
+14.035000	14.085000	ANCHOR|audio_onset|music|a199
+14.095000	14.145000	ANCHOR|audio_onset|music|a200
+14.184000	14.224000	ANCHOR|audio_onset|dialogue|a201
+14.260000	14.310000	ANCHOR|audio_onset|effects|a202
+14.340000	14.390000	ANCHOR|audio_onset|effects|a203
+14.430000	14.480000	ANCHOR|audio_onset|music|a204
+14.495000	14.545000	ANCHOR|audio_onset|effects|a205
+14.540000	14.590000	ANCHOR|audio_onset|effects|a206
+14.590000	14.635900	ANCHOR|sed_event|effects|a207
+14.590000	14.640000	CUE|SFX|heavy concussive metallic slam and rubble crunch
+14.644000	14.684000	ANCHOR|audio_onset|dialogue|a208
+14.700000	14.750000	ANCHOR|audio_onset|effects|a209
+14.700000	15.200000	CUE|SFX|rhythmic music beat
+14.794000	14.836100	ANCHOR|audio_onset|dialogue|a210
+14.855000	14.905000	ANCHOR|audio_onset|dialogue|a211
+14.900000	14.950000	CUE|SFX|dramatic music swell
+14.900000	14.950000	ANCHOR|audio_onset|dialogue|a212
+14.989000	15.029000	ANCHOR|audio_onset|dialogue|a213
+15.040000	15.540000	CUE|SFX|dramatic orchestral hit
+15.040300	15.040400	ANCHOR|audio_onset|dialogue|a214
+15.095000	15.145000	CUE|SFX|distant yelling
+15.095000	15.145000	ANCHOR|audio_onset|dialogue|a215
+15.170000	15.220000	ANCHOR|audio_onset|effects|a216
+15.246100	15.262200	ANCHOR|audio_onset|music|a217
+15.290000	15.364100	ANCHOR|audio_onset|dialogue|a218
+15.290000	16.000000	CUE|DIALOGUE|loud, sustained guttural creature roar
+15.435000	15.485000	ANCHOR|audio_onset|dialogue|a219
+15.515000	15.565000	ANCHOR|audio_onset|dialogue|a220
+15.615000	15.665000	ANCHOR|audio_onset|dialogue|a221
+15.665000	15.715000	ANCHOR|audio_onset|dialogue|a222
+15.760200	15.800200	ANCHOR|audio_onset|effects|a223
+15.810000	15.864100	ANCHOR|audio_onset|effects|a224
+15.810000	16.110000	CUE|SFX|heavy, concussive sub-bass metallic impact
+15.855000	15.924900	ANCHOR|audio_onset|music|a225
+15.910400	15.948100	ANCHOR|audio_onset|music|a226
+15.930000	16.930000	EVENT|AMBIENCE|? [swell full prom=9dB]
+15.965000	15.975800	ANCHOR|audio_onset|music|a227
+16.035000	16.085000	ANCHOR|audio_onset|music|a228
+16.080000	16.130000	ANCHOR|audio_onset|effects|a229
+16.100000	21.000000	CUE|AMBIENCE|CONTINUOUS: subtle, low-frequency city rumble and soft wind
+16.135000	16.185000	ANCHOR|audio_onset|music|a230
+16.210800	16.223500	ANCHOR|audio_onset|music|a231
+16.211000	21.000000	CUE|MUSIC|CONTINUOUS: somber, slow-tempo solo piano melody
+16.250000	17.250000	EVENT|AMBIENCE|? [swell full prom=11dB]
+16.255000	16.305000	ANCHOR|audio_onset|dialogue|a232
+16.300000	16.350000	ANCHOR|audio_onset|music|a233
+16.365000	16.415000	ANCHOR|audio_onset|music|a234
+16.420000	16.470000	ANCHOR|audio_onset|music|a235
+16.470000	16.520000	ANCHOR|audio_onset|dialogue|a236
+16.564000	16.589900	ANCHOR|audio_onset|music|a237
+16.667400	16.704000	ANCHOR|audio_onset|dialogue|a238
+16.790000	16.840000	ANCHOR|audio_onset|dialogue|a239
+16.870000	16.920000	ANCHOR|audio_onset|music|a240
+16.954200	16.994200	ANCHOR|audio_onset|effects|a241
+17.000000	17.050000	ANCHOR|audio_onset|dialogue|a242
+17.090000	17.149000	ANCHOR|audio_onset|music|a243
+17.160000	17.210000	ANCHOR|audio_onset|effects|a244
+17.230000	17.280000	ANCHOR|audio_onset|music|a245
+17.349000	17.389000	ANCHOR|audio_onset|dialogue|a246
+17.418800	17.458900	ANCHOR|audio_onset|dialogue|a247
+17.475000	17.525000	ANCHOR|audio_onset|music|a248
+17.575000	17.633900	ANCHOR|audio_onset|dialogue|a249
+17.661800	17.732700	ANCHOR|audio_onset|dialogue|a250
+17.662000	18.862000	CUE|DIALOGUE|male voice whispering with somber tone
+17.745000	17.796000	ANCHOR|audio_onset|dialogue|a251
+17.799000	17.919000	ANCHOR|audio_onset|dialogue|a252
+17.830000	18.070000	EVENT|SFX|? [swell high prom=20dB]
+17.879000	17.949800	ANCHOR|audio_onset|dialogue|a253
+17.948900	17.985800	ANCHOR|audio_onset|dialogue|a254
+18.015000	18.065000	ANCHOR|audio_onset|dialogue|a255
+18.075000	18.125000	ANCHOR|audio_onset|dialogue|a256
+18.140000	18.211700	ANCHOR|audio_onset|dialogue|a257
+18.190200	18.208000	ANCHOR|audio_onset|dialogue|a258
+18.235000	18.285000	ANCHOR|audio_onset|music|a259
+18.314400	18.337800	ANCHOR|audio_onset|dialogue|a260
+18.375000	18.425000	ANCHOR|audio_onset|dialogue|a261
+18.421100	18.429500	ANCHOR|audio_onset|music|a262
+18.545000	18.595000	ANCHOR|audio_onset|dialogue|a263
+18.595000	18.653500	ANCHOR|audio_onset|dialogue|a264
+18.648700	18.760000	ANCHOR|audio_onset|dialogue|a265
+18.720000	18.782700	ANCHOR|audio_onset|dialogue|a266
+18.800000	18.850000	ANCHOR|audio_onset|effects|a267
+18.845000	18.895000	ANCHOR|audio_onset|dialogue|a268
+18.985000	19.035000	ANCHOR|audio_onset|dialogue|a269
+19.026900	19.030200	ANCHOR|audio_onset|dialogue|a270
+19.080000	19.125600	ANCHOR|audio_onset|dialogue|a271
+19.080000	20.080000	CUE|DIALOGUE|male voice continuing monologue with breathy delivery
+19.150000	19.200000	ANCHOR|audio_onset|effects|a272
+19.220000	19.274800	ANCHOR|audio_onset|music|a273
+19.262500	19.324400	ANCHOR|audio_onset|dialogue|a274
+19.319000	19.341200	ANCHOR|audio_onset|music|a275
+19.390000	19.440000	ANCHOR|audio_onset|dialogue|a276
+19.475000	19.522800	ANCHOR|audio_onset|music|a277
+19.530000	19.580000	ANCHOR|audio_onset|dialogue|a278
+19.621900	19.660900	ANCHOR|audio_onset|dialogue|a279
+19.700000	19.750000	ANCHOR|audio_onset|dialogue|a280
+19.765000	19.811200	ANCHOR|audio_onset|music|a281
+19.810000	19.837800	ANCHOR|audio_onset|dialogue|a282
+19.890000	19.940000	ANCHOR|audio_onset|dialogue|a283
+19.984000	20.033800	ANCHOR|audio_onset|dialogue|a284
+20.000000	26.000000	CUE|MOVIE_BGM|CONTINUOUS: somber piano melody with low-frequency synth textures
+20.040000	20.090000	ANCHOR|audio_onset|music|a285
+20.040000	20.090000	CUE|SFX|shaky exhale
+20.085000	20.135000	ANCHOR|audio_onset|music|a286
+20.191200	20.245000	ANCHOR|audio_onset|dialogue|a287
+20.270000	20.320000	ANCHOR|speech_start|dialogue|a288
+20.270000	21.890000	CUE|DIALOGUE|male voice expressing doubt and vulnerability
+20.345000	20.395000	ANCHOR|audio_onset|music|a289
+20.408200	20.539800	ANCHOR|audio_onset|dialogue|a290
+20.499800	20.505100	ANCHOR|audio_onset|dialogue|a291
+20.564600	20.579500	ANCHOR|audio_onset|dialogue|a292
+20.659000	20.701500	ANCHOR|audio_onset|dialogue|a293
+20.787800	20.850300	ANCHOR|audio_onset|dialogue|a294
+20.865900	20.876500	ANCHOR|audio_onset|dialogue|a295
+20.918800	20.980600	ANCHOR|audio_onset|dialogue|a296
+20.995000	21.045000	ANCHOR|audio_onset|effects|a297
+21.050700	21.081000	ANCHOR|audio_onset|music|a298
+21.107200	21.180000	ANCHOR|audio_onset|dialogue|a299
+21.205000	21.255000	ANCHOR|audio_onset|dialogue|a300
+21.300000	21.350000	ANCHOR|audio_onset|dialogue|a301
+21.369600	21.436300	ANCHOR|audio_onset|dialogue|a302
+21.450900	21.497900	ANCHOR|audio_onset|dialogue|a303
+21.505000	21.555000	ANCHOR|audio_onset|dialogue|a304
+21.565000	21.623700	ANCHOR|audio_onset|dialogue|a305
+21.650000	21.700000	ANCHOR|audio_onset|dialogue|a306
+21.695000	21.745000	ANCHOR|audio_onset|dialogue|a307
+21.775000	21.825000	ANCHOR|audio_onset|dialogue|a308
+21.850000	21.900000	ANCHOR|audio_onset|dialogue|a309
+21.955000	22.005000	ANCHOR|audio_onset|dialogue|a310
+22.015000	22.065000	ANCHOR|audio_onset|dialogue|a311
+22.107800	22.143100	ANCHOR|audio_onset|dialogue|a312
+22.108000	22.158000	CUE|SFX|low-frequency room tone shift at scene cut
+22.108000	26.000000	CUE|AMBIENCE|CONTINUOUS: quiet bedroom room tone with soft wind
+22.173200	22.229400	ANCHOR|audio_onset|dialogue|a313
+22.262000	22.602000	EVENT|SFX|? [hit high prom=8dB]
+22.265000	22.298800	ANCHOR|audio_onset|dialogue|a314
+22.355000	22.405000	ANCHOR|audio_onset|dialogue|a315
+22.370000	22.640000	EVENT|SFX|? [swell high prom=9dB]
+22.420000	22.470000	ANCHOR|audio_onset|music|a316
+22.500000	22.550000	ANCHOR|audio_onset|dialogue|a317
+22.600000	22.650000	ANCHOR|audio_onset|dialogue|a318
+22.659100	22.699100	ANCHOR|audio_onset|music|a319
+22.720000	22.747000	ANCHOR|audio_onset|dialogue|a320
+22.795000	22.845000	ANCHOR|audio_onset|dialogue|a321
+22.929000	22.995000	ANCHOR|audio_onset|dialogue|a322
+23.000000	23.115000	ANCHOR|audio_onset|dialogue|a323
+23.000000	25.349000	CUE|DIALOGUE|Miles: "Do I have what it takes to protect the people I love?"
+23.075000	23.079700	ANCHOR|audio_onset|dialogue|a324
+23.162000	23.295000	ANCHOR|audio_onset|dialogue|a325
+23.270700	23.310800	ANCHOR|audio_onset|music|a326
+23.280000	23.540000	EVENT|SFX|? [swell high prom=18dB]
+23.320000	23.378800	ANCHOR|audio_onset|dialogue|a327
+23.375000	23.424400	ANCHOR|audio_onset|dialogue|a328
+23.438100	23.451600	ANCHOR|audio_onset|dialogue|a329
+23.478700	23.518800	ANCHOR|audio_onset|music|a330
+23.540000	23.587800	ANCHOR|audio_onset|effects|a331
+23.600000	23.605500	ANCHOR|speech_start|dialogue|a332
+23.645000	23.695000	ANCHOR|audio_onset|music|a333
+23.790000	23.840000	ANCHOR|audio_onset|dialogue|a334
+23.833000	23.926400	ANCHOR|audio_onset|dialogue|a335
+23.886500	23.940000	ANCHOR|audio_onset|dialogue|a336
+23.940000	23.990000	ANCHOR|audio_onset|dialogue|a337
+23.985000	24.035000	ANCHOR|audio_onset|dialogue|a338
+24.085000	24.135000	ANCHOR|audio_onset|dialogue|a339
+24.135000	24.185000	ANCHOR|audio_onset|dialogue|a340
+24.193800	24.201400	ANCHOR|audio_onset|dialogue|a341
+24.250000	24.300000	ANCHOR|audio_onset|music|a342
+24.305000	24.355000	ANCHOR|audio_onset|dialogue|a343
+24.423500	24.453500	ANCHOR|audio_onset|dialogue|a344
+24.490000	24.540000	ANCHOR|audio_onset|effects|a345
+24.615100	24.708800	ANCHOR|audio_onset|dialogue|a346
+24.675000	24.708400	ANCHOR|audio_onset|dialogue|a347
+24.752500	24.752600	ANCHOR|audio_onset|music|a348
+24.800000	24.875000	ANCHOR|audio_onset|dialogue|a349
+24.850000	24.859200	ANCHOR|audio_onset|effects|a350
+24.907000	24.928700	ANCHOR|audio_onset|effects|a351
+24.907000	24.957000	CUE|SFX|loud metallic crash with glass shattering
+24.984600	25.045000	ANCHOR|audio_onset|dialogue|a352
+24.985000	25.485000	CUE|SFX|sharp whoosh effect
+25.000000	30.030000	CUE|AMBIENCE|CONTINUOUS: subtle urban room tone transitioning into chaotic outdoor wind and d
+25.045000	25.061500	ANCHOR|audio_onset|effects|a353
+25.045000	25.095000	CUE|SFX|metal scraping and glass fragments falling
+25.115000	25.165000	ANCHOR|audio_onset|dialogue|a354
+25.170000	25.570000	EVENT|SFX|? [swell high prom=17dB]
+25.230000	25.280000	ANCHOR|audio_onset|dialogue|a355
+25.286400	25.326400	ANCHOR|audio_onset|music|a356
+25.349000	25.392800	ANCHOR|audio_onset|dialogue|a357
+25.394900	25.398600	ANCHOR|audio_onset|dialogue|a358
+25.525000	25.575000	ANCHOR|audio_onset|dialogue|a359
+25.610000	25.660000	ANCHOR|audio_onset|dialogue|a360
+25.669200	25.704200	ANCHOR|audio_onset|music|a361
+25.732300	25.846900	ANCHOR|audio_onset|dialogue|a362
+25.807000	25.904000	ANCHOR|audio_onset|dialogue|a363
+25.840000	27.840000	EVENT|SFX|? [hit high prom=7dB]
+25.880000	25.930000	ANCHOR|audio_onset|effects|a364
+25.880000	25.930000	CUE|SFX|sharp high-frequency electrical discharge snap
+25.976900	25.986300	ANCHOR|audio_onset|music|a365
+25.977000	27.077000	CUE|SFX|low-frequency hum with high-pitched electrical crackling as bio-electricity mani
+26.070000	26.120000	ANCHOR|audio_onset|music|a366
+26.070000	30.030000	CUE|MOVIE_BGM|CONTINUOUS: aggressive cinematic orchestral score with rising brass and driving 
+26.100000	27.100000	EVENT|AMBIENCE|? [swell high prom=36dB]
+26.114700	26.164700	ANCHOR|audio_onset|music|a367
+26.196600	26.220400	ANCHOR|audio_onset|music|a368
+26.330000	26.380000	ANCHOR|audio_onset|music|a369
+26.396700	26.408900	ANCHOR|audio_onset|effects|a370
+26.397000	26.447000	CUE|SFX|sharp, high-frequency electrical discharge snap
+26.449600	26.483800	ANCHOR|audio_onset|dialogue|a371
+26.494900	26.524900	ANCHOR|audio_onset|music|a372
+26.575600	26.595900	ANCHOR|audio_onset|music|a373
+26.630000	27.030000	CUE|SFX|energetic surge of electrical energy with a mid-range buzz
+26.630200	26.680200	ANCHOR|audio_onset|effects|a374
+26.680500	26.682100	ANCHOR|audio_onset|effects|a375
+26.755000	26.805000	ANCHOR|audio_onset|music|a376
+26.805000	26.855000	ANCHOR|audio_onset|music|a377
+26.910000	26.960000	ANCHOR|audio_onset|effects|a378
+26.972700	27.022700	ANCHOR|audio_onset|music|a379
+27.035000	27.085000	ANCHOR|audio_onset|music|a380
+27.100000	27.159000	ANCHOR|audio_onset|music|a381
+27.161200	27.179500	ANCHOR|audio_onset|music|a382
+27.260000	27.284400	ANCHOR|audio_onset|effects|a383
+27.310000	27.364000	CUE|SFX|heavy electrical punch against a wet, fleshy surface
+27.310000	27.364400	ANCHOR|audio_onset|effects|a384
+27.380000	27.474000	ANCHOR|audio_onset|music|a385
+27.515000	27.589800	ANCHOR|audio_onset|music|a386
+27.566900	27.589400	ANCHOR|audio_onset|music|a387
+27.625000	27.675000	ANCHOR|audio_onset|music|a388
+27.711700	27.761700	ANCHOR|audio_onset|music|a389
+27.755000	27.805000	ANCHOR|audio_onset|music|a390
+27.855000	27.905000	ANCHOR|audio_onset|music|a391
+27.935000	27.985000	ANCHOR|audio_onset|music|a392
+27.980000	28.030000	ANCHOR|audio_onset|effects|a393
+27.980000	28.030000	CUE|SFX|sharp impact sound as Miles strikes Venom's tendrils in mid-air
+28.035000	28.085000	ANCHOR|audio_onset|music|a394
+28.090000	28.140000	ANCHOR|audio_onset|music|a395
+28.160000	28.210000	ANCHOR|audio_onset|music|a396
+28.205000	28.255000	ANCHOR|audio_onset|music|a397
+28.300000	28.350000	ANCHOR|audio_onset|music|a398
+28.368100	28.418100	ANCHOR|audio_onset|music|a399
+28.435000	28.485000	ANCHOR|audio_onset|music|a400
+28.480000	28.530000	ANCHOR|audio_onset|effects|a401
+28.525000	28.575000	ANCHOR|audio_onset|music|a402
+28.590000	28.640000	ANCHOR|audio_onset|dialogue|a403
+28.637700	28.667800	ANCHOR|audio_onset|effects|a404
+28.638000	28.688000	CUE|SFX|heavy metallic crunch and glass shattering as a car is struck and crumpled
+28.679200	28.679300	ANCHOR|audio_onset|effects|a405
+28.720000	28.770000	ANCHOR|audio_onset|dialogue|a406
+28.785000	28.835000	ANCHOR|audio_onset|music|a407
+28.910000	28.975400	ANCHOR|audio_onset|music|a408
+29.053400	29.053500	ANCHOR|audio_onset|music|a409
+29.130000	29.180000	ANCHOR|audio_onset|music|a410
+29.234900	29.235700	ANCHOR|audio_onset|music|a411
+29.283000	29.290500	ANCHOR|audio_onset|music|a412
+29.360000	29.410000	ANCHOR|audio_onset|music|a413
+29.410000	29.460000	ANCHOR|audio_onset|music|a414
+29.525000	29.575000	ANCHOR|audio_onset|music|a415
+29.595000	29.645000	ANCHOR|audio_onset|effects|a416
+29.755000	29.800200	ANCHOR|audio_onset|effects|a417
+29.846600	29.886600	ANCHOR|audio_onset|effects|a418
+29.886800	29.920000	ANCHOR|audio_onset|effects|a419
+29.985000	30.035000	ANCHOR|audio_onset|dialogue|a420

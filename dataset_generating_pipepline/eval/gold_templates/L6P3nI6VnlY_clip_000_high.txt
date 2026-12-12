@@ -1,0 +1,156 @@
+# Gold label template — EDIT THIS FILE. See eval/GOLD_PROTOCOL.md
+#
+# EVENT| rows below are DETECTOR SEEDS, not truth. Your job:
+#   - replace every "?" with what you actually hear (source, material, action)
+#   - fix the start time (zoom to 10 ms; this set measures timing to ~15 ms)
+#   - DELETE rows that are not a distinct sound (very common, and a valid edit)
+#   - ADD the sounds the detector missed
+#   - set the type: SFX | DIALOGUE | AMBIENCE | MUSIC | NARRATOR
+#   - unsure of the end? write "END? description" and leave end = start + 0.05
+#
+# Then add, by hand:
+#   BED|AMBIENCE|room tone with distant traffic      (drag a region)
+#   GESTURE|drop_hit|music cuts to sub on the door   (drop_hit drop_out stop
+#                                                     build_up swell stinger mood_turn)
+#   SILENT|helicopter visible behind the car         (visible, NOT audible —
+#                                                     this is the hallucination denominator)
+#
+# ANCHOR| and CUE| rows are the pipeline's current output, shown for comparison.
+# They are IGNORED on import; leave them or delete them as you prefer.
+#
+# Measured (model-free):
+#   duration_s           30.0
+#   density_raw_per_s    3.33
+#   density_seeds_per_s  1.17
+#   n_seeds              35
+#   n_swells             14
+#   tempo                73.8
+#   beat_confidence      none
+#   pulse_clarity        0.117
+#   lufs                 -17.8
+#   lra_lu               10.8
+#   brightness_hz        1962
+#   suggested stratum   dialogue  (override if it is wrong)
+#
+0.036000	0.098000	EVENT|SFX|? [hit high prom=20dB]
+0.070000	0.120000	ANCHOR|audio_onset|music|a000
+0.500000	0.550000	ANCHOR|music_boundary|music|a001
+2.400000	2.450000	ANCHOR|cut|visual|a002
+3.667000	3.717000	ANCHOR|cut|visual|a003
+4.375000	6.375000	EVENT|SFX|? [hit low prom=8dB]
+5.390000	5.440000	ANCHOR|audio_onset|effects|a004
+5.550000	6.300000	EVENT|SFX|? [swell full prom=28dB]
+5.720000	6.320000	EVENT|SFX|? [swell full prom=27dB]
+6.260000	6.790000	EVENT|SFX|? [swell high prom=26dB]
+6.400000	6.450000	ANCHOR|motion|visual|a005
+8.080000	11.400000	ANCHOR|speech_start|dialogue|a006
+8.460000	8.510000	ANCHOR|audio_onset|dialogue|a007
+8.471000	8.764000	EVENT|SFX|? [hit low prom=11dB]
+8.880000	8.930000	ANCHOR|audio_onset|dialogue|a008
+9.130000	9.180000	ANCHOR|audio_onset|dialogue|a009
+9.290000	9.340000	ANCHOR|audio_onset|dialogue|a010
+9.296000	11.296000	EVENT|SFX|? [hit low prom=13dB]
+9.360000	9.410000	ANCHOR|audio_onset|music|a011
+9.510000	9.560000	ANCHOR|audio_onset|mixture|a012
+9.590000	9.640000	ANCHOR|audio_onset|dialogue|a013
+9.760000	10.760000	EVENT|AMBIENCE|? [swell full prom=11dB]
+9.930000	9.980000	ANCHOR|audio_onset|dialogue|a014
+10.120000	10.170000	ANCHOR|audio_onset|dialogue|a015
+10.276000	10.629000	EVENT|SFX|? [hit low prom=6dB]
+10.420000	10.470000	ANCHOR|audio_onset|dialogue|a016
+10.700000	10.750000	ANCHOR|audio_onset|dialogue|a017
+10.960000	11.010000	ANCHOR|audio_onset|dialogue|a018
+11.110000	11.160000	ANCHOR|audio_onset|mixture|a019
+11.180000	11.230000	ANCHOR|audio_onset|dialogue|a020
+11.420000	11.470000	ANCHOR|audio_onset|dialogue|a021
+11.467000	11.517000	ANCHOR|motion|visual|a022
+13.100000	14.040000	EVENT|AMBIENCE|? [swell high prom=22dB]
+13.380000	14.030000	EVENT|SFX|? [swell high prom=22dB]
+13.670000	14.030000	EVENT|SFX|? [swell high prom=19dB]
+13.930000	13.980000	ANCHOR|audio_onset|music|a023
+14.000000	14.050000	ANCHOR|motion|visual|a024
+14.933000	14.983000	ANCHOR|cut|visual|a025
+14.959000	16.959000	EVENT|SFX|? [hit high prom=14dB]
+14.980000	15.030000	ANCHOR|audio_onset|dialogue|a026
+15.200000	15.250000	ANCHOR|audio_onset|music|a027
+15.245000	15.577000	EVENT|SFX|? [hit high prom=9dB]
+15.300000	15.350000	ANCHOR|audio_onset|mixture|a028
+15.370000	15.730000	EVENT|SFX|? [swell full prom=25dB]
+15.500000	15.550000	ANCHOR|music_boundary|music|a029
+15.667000	15.717000	ANCHOR|motion|visual|a030
+15.910000	15.960000	ANCHOR|audio_onset|effects|a031
+16.050000	16.100000	ANCHOR|audio_onset|effects|a032
+16.061000	18.061000	EVENT|SFX|? [hit high prom=21dB]
+16.100000	16.150000	ANCHOR|audio_onset|music|a033
+16.280000	16.330000	ANCHOR|audio_onset|dialogue|a034
+16.520000	16.570000	ANCHOR|audio_onset|music|a035
+16.630000	16.680000	ANCHOR|audio_onset|music|a036
+16.867000	16.917000	ANCHOR|motion|visual|a037
+16.940000	16.990000	ANCHOR|audio_onset|music|a038
+17.101000	17.420000	EVENT|SFX|? [hit high prom=8dB]
+17.140000	17.190000	ANCHOR|audio_onset|effects|a039
+17.267000	17.317000	ANCHOR|motion|visual|a040
+17.290000	17.410000	EVENT|SFX|? [swell high prom=23dB]
+17.630000	17.680000	ANCHOR|audio_onset|dialogue|a041
+17.788000	18.284000	EVENT|SFX|? [hit low prom=14dB]
+17.790000	17.840000	ANCHOR|audio_onset|music|a042
+18.200000	18.250000	ANCHOR|motion|visual|a043
+18.470000	18.520000	ANCHOR|audio_onset|effects|a044
+18.523000	19.758000	EVENT|SFX|? [hit low prom=11dB]
+18.560000	18.610000	ANCHOR|audio_onset|music|a045
+18.770000	18.820000	ANCHOR|audio_onset|dialogue|a046
+18.980000	19.030000	ANCHOR|audio_onset|music|a047
+19.005000	19.753000	EVENT|SFX|? [hit high prom=8dB]
+19.060000	19.110000	ANCHOR|audio_onset|effects|a048
+19.320000	19.370000	ANCHOR|audio_onset|music|a049
+19.580000	19.630000	ANCHOR|audio_onset|music|a050
+19.660000	19.710000	ANCHOR|audio_onset|dialogue|a051
+19.820000	19.870000	ANCHOR|audio_onset|music|a052
+19.930000	19.980000	ANCHOR|audio_onset|dialogue|a053
+20.220000	20.270000	ANCHOR|audio_onset|dialogue|a054
+20.410000	20.460000	ANCHOR|audio_onset|music|a055
+20.462000	21.847000	EVENT|SFX|? [hit low prom=9dB]
+20.490000	20.540000	ANCHOR|audio_onset|mixture|a056
+20.620000	20.670000	ANCHOR|audio_onset|dialogue|a057
+20.667000	20.717000	ANCHOR|motion|visual|a058
+20.730000	20.780000	ANCHOR|audio_onset|music|a059
+21.030000	21.080000	ANCHOR|audio_onset|music|a060
+21.600000	21.650000	ANCHOR|motion|visual|a061
+22.710000	23.870000	ANCHOR|speech_start|dialogue|a062
+22.977000	23.666000	EVENT|SFX|? [hit high prom=6dB]
+22.990000	23.040000	ANCHOR|audio_onset|dialogue|a063
+23.150000	23.232000	EVENT|SFX|? [hit high prom=8dB]
+23.240000	23.290000	ANCHOR|audio_onset|dialogue|a064
+23.400000	23.450000	ANCHOR|motion|visual|a065
+23.500000	23.550000	ANCHOR|music_boundary|music|a066
+24.867000	24.917000	ANCHOR|motion|visual|a067
+25.660000	25.710000	ANCHOR|audio_onset|dialogue|a068
+25.711000	27.711000	EVENT|SFX|? [hit low prom=12dB]
+25.860000	26.860000	EVENT|AMBIENCE|? [swell high prom=40dB]
+25.867000	25.917000	ANCHOR|motion|visual|a069
+26.000000	26.050000	ANCHOR|music_boundary|music|a070
+26.160000	27.160000	EVENT|AMBIENCE|? [swell high prom=38dB]
+26.400000	27.400000	EVENT|AMBIENCE|? [swell high prom=33dB]
+26.670000	27.670000	EVENT|AMBIENCE|? [swell high prom=28dB]
+27.170000	28.170000	EVENT|AMBIENCE|? [swell high prom=23dB]
+27.390000	27.440000	ANCHOR|audio_onset|dialogue|a071
+27.474000	27.710000	EVENT|SFX|? [hit low prom=11dB]
+27.500000	27.550000	ANCHOR|audio_onset|music|a072
+27.610000	28.870000	ANCHOR|speech_start|dialogue|a073
+27.920000	27.970000	ANCHOR|audio_onset|dialogue|a074
+28.120000	28.170000	ANCHOR|audio_onset|dialogue|a075
+28.270000	28.320000	ANCHOR|audio_onset|dialogue|a076
+28.319000	28.655000	EVENT|SFX|? [hit low prom=8dB]
+28.320000	28.370000	ANCHOR|audio_onset|music|a077
+28.500000	28.550000	ANCHOR|music_boundary|music|a078
+28.610000	28.660000	ANCHOR|audio_onset|dialogue|a079
+28.780000	28.830000	ANCHOR|audio_onset|effects|a080
+28.840000	28.890000	ANCHOR|audio_onset|dialogue|a081
+28.970000	29.020000	ANCHOR|audio_onset|dialogue|a082
+29.080000	29.130000	ANCHOR|audio_onset|music|a083
+29.098000	29.494000	EVENT|SFX|? [hit high prom=15dB]
+29.130000	29.180000	ANCHOR|audio_onset|mixture|a084
+29.660000	29.710000	ANCHOR|audio_onset|dialogue|a085
+29.724000	30.000000	EVENT|SFX|? [hit full prom=13dB]
+29.900000	29.950000	ANCHOR|audio_onset|music|a086
+29.909000	29.959000	EVENT|SFX|? [hit high prom=7dB]

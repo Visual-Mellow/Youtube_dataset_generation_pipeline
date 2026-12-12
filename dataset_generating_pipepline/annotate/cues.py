@@ -1,6 +1,18 @@
-"""Normalize and validate Gemini cue payloads into dataset records."""
+"""Normalize and validate Gemini cue payloads into dataset records.
+
+Also owns the two functions that keep a cue's *description* honest:
+
+- :func:`lint_description` rejects purpose language in the four measured-vocabulary
+  fields. Measured: "an impactful hit to build tension" scored z=2.28 against a
+  span whose truthful description scored 0.64, so a model rewarded for describing
+  intent will reliably out-score the truth. The only reliable fix is to refuse
+  those words structurally.
+- :func:`build_match_query` assembles the CLAP query from those fields rather than
+  from free text, so the audibility check never sees a purpose phrase.
+"""
 from __future__ import annotations
 
+import re
 from typing import Any
 
 from core.constants import (
@@ -9,6 +21,74 @@ from core.constants import (
     EVENT_TYPES,
     VALID_SOURCES,
 )
+
+#: Words naming what a sound is FOR. Banned in source/material/action/character.
+BANNED_PURPOSE_WORDS = (
+    "tension", "impactful", "cinematic", "dramatic", "epic", "powerful",
+    "intense", "atmospheric", "emphasise", "emphasize", "signal", "signalling",
+    "signaling", "indicate", "indicates", "transition", "reveal", "stinger",
+    "sweetener", "to mark", "appearing", "underscore", "builds tension",
+    "sense of", "feeling of", "mood",
+)
+
+#: The fields the CLAP query is built from, in query order.
+DESCRIPTION_FIELDS = ("character", "material", "sound_source", "action")
+
+
+def lint_description(cue: dict[str, Any]) -> list[str]:
+    """Return human-readable problems with a cue's description fields.
+
+    Does not mutate or reject — the caller decides. Used by the verifier to log a
+    ``description_lint`` action and by tests to assert the prompt is working.
+    """
+    problems: list[str] = []
+    a_type = str(cue.get("audio_type") or "").upper()
+    if a_type in {"MUSIC", "MOVIE_BGM"}:
+        # Music is legitimately described by mood; the ban is for SFX/ambience.
+        return problems
+
+    for field in ("sound_source", "action", "character"):
+        value = str(cue.get(field) or "").strip()
+        if not value:
+            problems.append(f"{field} is empty")
+            continue
+        low = value.lower()
+        hits = [w for w in BANNED_PURPOSE_WORDS if w in low]
+        if hits:
+            problems.append(f"{field} uses purpose words {hits}: {value!r}")
+
+    if not str(cue.get("source_audio_context") or "").strip():
+        problems.append("source_audio_context is empty (what was actually heard?)")
+    if not cue.get("alt_hypotheses"):
+        problems.append("alt_hypotheses is empty (needed to test the naming)")
+    return problems
+
+
+def build_match_query(cue: dict[str, Any]) -> str:
+    """Assemble a CLAP query: "<character> <material> <source> <action>".
+
+    e.g. ``"dry close crack steel a rifle fires once"``. Reads oddly to a human
+    and scores well with CLAP, which is the point — this string is never shown
+    to anyone. Falls back to ``audio_class`` only when the fields are missing,
+    with purpose words stripped.
+    """
+    parts = [str(cue.get(f) or "").strip() for f in DESCRIPTION_FIELDS]
+    query = " ".join(p for p in parts if p).strip()
+    if not query:
+        query = str(cue.get("audio_class") or cue.get("audio_prompt") or "").strip()
+    # Strip purpose words wherever they came from. The prompt forbids them and the
+    # linter reports them, but the query must be clean even when the model ignores
+    # both — a purpose phrase scores HIGHER than the truth, so leaving one in
+    # would quietly corrupt the audibility grade rather than just look untidy.
+    return _strip_purpose_words(query)
+
+
+def _strip_purpose_words(text: str) -> str:
+    out = text
+    for word in BANNED_PURPOSE_WORDS:
+        out = re.sub(rf"\b{re.escape(word)}\b", " ", out, flags=re.I)
+    out = re.sub(r"[,;]+", " ", out)
+    return re.sub(r"\s+", " ", out).strip()
 
 
 def validate_cues(cues: Any, duration_ms: int) -> None:

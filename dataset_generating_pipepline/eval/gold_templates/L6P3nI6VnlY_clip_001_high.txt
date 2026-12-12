@@ -1,0 +1,85 @@
+# Gold label template — EDIT THIS FILE. See eval/GOLD_PROTOCOL.md
+#
+# EVENT| rows below are DETECTOR SEEDS, not truth. Your job:
+#   - replace every "?" with what you actually hear (source, material, action)
+#   - fix the start time (zoom to 10 ms; this set measures timing to ~15 ms)
+#   - DELETE rows that are not a distinct sound (very common, and a valid edit)
+#   - ADD the sounds the detector missed
+#   - set the type: SFX | DIALOGUE | AMBIENCE | MUSIC | NARRATOR
+#   - unsure of the end? write "END? description" and leave end = start + 0.05
+#
+# Then add, by hand:
+#   BED|AMBIENCE|room tone with distant traffic      (drag a region)
+#   GESTURE|drop_hit|music cuts to sub on the door   (drop_hit drop_out stop
+#                                                     build_up swell stinger mood_turn)
+#   SILENT|helicopter visible behind the car         (visible, NOT audible —
+#                                                     this is the hallucination denominator)
+#
+# ANCHOR| and CUE| rows are the pipeline's current output, shown for comparison.
+# They are IGNORED on import; leave them or delete them as you prefer.
+#
+# Measured (model-free):
+#   duration_s           30.0
+#   density_raw_per_s    4.27
+#   density_seeds_per_s  1.7
+#   n_seeds              51
+#   n_swells             8
+#   tempo                74.0
+#   beat_confidence      none
+#   pulse_clarity        0.072
+#   lufs                 -18.7
+#   lra_lu               11.0
+#   brightness_hz        1549
+#   suggested stratum   action  (override if it is wrong)
+#
+0.607000	2.607000	EVENT|SFX|? [hit high prom=12dB]
+0.700000	1.444000	EVENT|SFX|? [hit high prom=25dB]
+1.258000	1.449000	EVENT|SFX|? [hit high prom=8dB]
+1.543000	3.543000	EVENT|SFX|? [hit low prom=14dB]
+1.745000	3.389000	EVENT|SFX|? [hit high prom=6dB]
+2.341000	2.669000	EVENT|SFX|? [hit high prom=7dB]
+3.162000	3.543000	EVENT|SFX|? [hit low prom=6dB]
+3.939000	4.225000	EVENT|SFX|? [hit high prom=8dB]
+4.623000	6.623000	EVENT|SFX|? [hit low prom=14dB]
+4.788000	5.349000	EVENT|SFX|? [hit high prom=11dB]
+5.130000	6.130000	EVENT|AMBIENCE|? [swell full prom=16dB]
+5.620000	5.980000	EVENT|SFX|? [swell full prom=20dB]
+5.786000	5.836000	EVENT|SFX|? [hit high prom=8dB]
+6.347000	6.746000	EVENT|SFX|? [hit full prom=6dB]
+6.441000	6.518000	EVENT|SFX|? [hit high prom=9dB]
+7.189000	7.321000	EVENT|SFX|? [hit high prom=8dB]
+7.799000	8.170000	EVENT|SFX|? [hit high prom=14dB]
+8.016000	8.343000	EVENT|SFX|? [hit low prom=8dB]
+8.519000	10.519000	EVENT|SFX|? [hit full prom=10dB]
+8.991000	9.758000	EVENT|SFX|? [hit high prom=6dB]
+9.120000	10.120000	EVENT|AMBIENCE|? [swell high prom=30dB]
+9.360000	10.220000	EVENT|AMBIENCE|? [swell high prom=30dB]
+10.129000	10.900000	EVENT|SFX|? [hit low prom=8dB]
+10.411000	10.740000	EVENT|SFX|? [hit low prom=9dB]
+11.108000	13.108000	EVENT|SFX|? [hit low prom=8dB]
+11.216000	13.216000	EVENT|SFX|? [hit low prom=9dB]
+12.023000	12.338000	EVENT|SFX|? [hit high prom=12dB]
+12.233000	12.283000	EVENT|SFX|? [hit high prom=7dB]
+12.825000	13.071000	EVENT|SFX|? [hit high prom=14dB]
+13.200000	14.190000	EVENT|AMBIENCE|? [swell full prom=11dB]
+13.655000	14.161000	EVENT|SFX|? [hit high prom=12dB]
+13.860000	13.910000	EVENT|SFX|? [hit high prom=6dB]
+14.020000	14.300000	EVENT|SFX|? [swell high prom=18dB]
+14.126000	14.176000	EVENT|SFX|? [hit full prom=9dB]
+14.384000	15.581000	EVENT|SFX|? [hit full prom=10dB]
+14.480000	15.587000	EVENT|SFX|? [hit low prom=13dB]
+15.231000	15.380000	EVENT|SFX|? [hit high prom=14dB]
+15.320000	15.460000	EVENT|SFX|? [swell full prom=20dB]
+15.411000	15.461000	EVENT|SFX|? [hit full prom=6dB]
+16.692000	18.692000	EVENT|SFX|? [hit high prom=6dB]
+16.792000	16.857000	EVENT|SFX|? [hit high prom=7dB]
+16.935000	18.935000	EVENT|SFX|? [hit high prom=13dB]
+17.254000	17.382000	EVENT|SFX|? [hit high prom=10dB]
+17.461000	17.824000	EVENT|SFX|? [hit high prom=8dB]
+17.553000	17.810000	EVENT|SFX|? [hit high prom=7dB]
+18.464000	19.572000	EVENT|SFX|? [hit high prom=6dB]
+21.150000	23.150000	EVENT|SFX|? [hit high prom=56dB]
+21.701000	22.612000	EVENT|SFX|? [hit high prom=12dB]
+23.885000	24.262000	EVENT|SFX|? [hit high prom=17dB]
+24.120000	24.260000	EVENT|SFX|? [swell high prom=35dB]
+24.773000	26.773000	EVENT|SFX|? [hit low prom=41dB]
